@@ -1,0 +1,55 @@
+/* Simulador: formulário e ônibus desenhado em CSS */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+fieldset{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px;margin:0}
+.fhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.fhead h2{font-size:22px;margin:0}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 112px 64px;gap:8px;align-items:center;padding:8px;border-radius:8px;border:1px solid transparent}
+.row.on{border-color:var(--red);background:light-dark(#fdf1f1,#2a1c1e)}
+.num{font:700 18px var(--cond);color:var(--mute);text-align:center}
+.row.on .num{color:var(--red)}
+.hdr{font-size:13px;color:var(--mute);padding:0 8px}
+.sim-top input[type=text],.sim-top input[type=number],.sim-top select{width:100%;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:light-dark(#fbfaf8,#17191c);color:var(--ink);font:inherit;font-size:16px}
+.row input[type=text]{text-transform:uppercase}
+label.chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}
+label.chk input{width:20px;height:20px;accent-color:var(--red)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:16px}
+.opts label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;padding:3px;background:none}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.msg{min-height:1.5em;margin:10px 0 0;font-weight:600;color:var(--red)}
+.shareout{width:100%;margin-top:6px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+@media(max-width:600px){.row{grid-template-columns:30px minmax(0,1fr) minmax(0,1fr)}.row input[data-k=l1],.row .l2{grid-column:2/4}.row select{grid-column:2}.row .sec{grid-column:3}.row .num{grid-row:span 3}.hdr{display:none}}
+
+.stage{background:radial-gradient(120% 80% at 50% 0,#3a3f46 0,#1c1f23 60%);color:#eee;padding-bottom:0}
+.stage .wrap{display:flex;flex-direction:column;align-items:center}
+.status{font:600 15px var(--body);color:#b9bec6;margin:0 0 14px;text-align:center;min-height:1.5em}
+.bus{--body:#c8202b;position:relative;width:min(100%,720px);aspect-ratio:800/770;container-type:inline-size}
+.shell{position:absolute;inset:0 0 19% 0;background:linear-gradient(90deg,color-mix(in srgb,var(--body),#000 30%),var(--body) 8%,var(--body) 92%,color-mix(in srgb,var(--body),#000 30%));border-radius:7cqw 7cqw 1.5cqw 1.5cqw}
+.roof{position:absolute;top:2.6%;left:6%;right:6%;height:15.5%;background:linear-gradient(#26282c,#111214);border-radius:3cqw 3cqw 1cqw 1cqw;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -.6cqw 0 #000}
+.roof canvas{width:80%;display:block;border-radius:.6cqw;box-shadow:0 0 0 .5cqw #050505}
+.roof i{position:absolute;top:44%;width:1.6cqw;height:1.6cqw;border-radius:50%;background:#ddd;box-shadow:0 0 1cqw #fff8}
+.roof i:first-of-type{left:4%}.roof i:last-of-type{right:4%}
+.glass{position:absolute;top:19.5%;left:4%;right:4%;height:46%;border:1.1cqw solid #101113;border-radius:2.4cqw;overflow:hidden;background:linear-gradient(160deg,#3d4a55 0,#1f262d 35%,#13181d 60%,#2f4b5e 100%)}
+.glass::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 52%,#ffffff1c 53%,#ffffff08 70%,transparent 71%),repeating-linear-gradient(90deg,transparent 0 9cqw,#d8b84a22 9cqw 9.6cqw)}
+.pillar{position:absolute;top:0;bottom:0;left:49.2%;width:1.4%;background:#0c0d0f}
+.aux{position:absolute;left:8%;bottom:9%;width:39%}
+.aux canvas{width:100%;display:block;border-radius:.4cqw;box-shadow:0 0 0 .5cqw #050505}
+.fare{position:absolute;left:0;bottom:calc(100% + 1.4cqw);background:#bfe3f0;color:#1a3b4a;font:700 1.9cqw/1 var(--body);padding:.5cqw .8cqw;border-radius:.3cqw}
+.acc{position:absolute;left:53%;bottom:10%;width:7%;aspect-ratio:1;background:#1f5fb4;border:.3cqw solid #fff;border-radius:.4cqw}
+.acc svg{width:100%;height:100%}
+.wiper{position:absolute;bottom:4%;height:.7cqw;width:34%;background:#0b0b0c;border-radius:1cqw;transform-origin:left;transform:rotate(-34deg)}
+.light{position:absolute;top:71%;width:16%;height:10.5%;background:linear-gradient(160deg,#f6f6f6,#9aa2aa 55%,#e8e8e8);border:.5cqw solid #333}
+.light.l{left:4%;border-radius:4cqw 1cqw 1cqw 1cqw}.light.r{right:4%;border-radius:1cqw 4cqw 1cqw 1cqw}
+.grille{position:absolute;top:69%;left:24%;right:24%;height:5.5%;background:repeating-linear-gradient(#0d0d0e 0 .5cqw,#222 .5cqw .8cqw);border-radius:.6cqw}
+.co{position:absolute;top:75.5%;left:22%;width:28%;color:#fff;font:600 3.4cqw/1 var(--body);text-align:center;white-space:nowrap;overflow:hidden}
+.logo{position:absolute;top:74.6%;left:47.2%;width:5.6%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#e05a2a 30%,#333 32% 60%,#bbb 62%)}
+.pfx{position:absolute;top:74.2%;left:53.5%;right:22%;height:6.4%;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--body);font:600 4cqw/1 var(--body);white-space:nowrap;border-left:3cqw solid #1f4fa8}
+.bump{position:absolute;bottom:0;left:2%;right:2%;height:20%;background:linear-gradient(#fafaf8,#d9d9d6);border-radius:0 0 3cqw 3cqw}
+.bump .g{position:absolute;top:14%;left:28%;right:28%;height:34%;background:repeating-linear-gradient(90deg,#111 0 1.2cqw,#2a2a2a 1.2cqw 1.6cqw);border-radius:1cqw}
+.bump .fog{position:absolute;top:22%;width:5%;height:20%;border:.4cqw solid #555;border-radius:.6cqw;background:#e8e8e8}
+.plate{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);width:23%;aspect-ratio:400/130;background:#fff;border:.3cqw solid #333;border-radius:.6cqw;overflow:hidden;display:flex;flex-direction:column}
+.plate b{background:#1f4fa8;color:#fff;font:600 1.2cqw/1.4 var(--body);text-align:center;letter-spacing:.2em}
+.plate span{flex:1;display:flex;align-items:center;justify-content:center;color:#b3121c;font:700 4cqw/1 var(--cond);letter-spacing:.06em}
+.ground{width:100%;height:28px;background:linear-gradient(#0000,#0006);margin-top:-6px}

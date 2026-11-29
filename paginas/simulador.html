@@ -1,0 +1,77 @@
+<section class="band sim-top">
+<div class="wrap">
+<h1>Simulador de letreiro de ônibus</h1>
+<p class="lead">Digite as mensagens e veja o letreiro LED funcionando ao vivo no ônibus abaixo. O frontal superior alterna até 2 mensagens e o auxiliar do para-brisa até 4. Preencha a linha 2 para usar texto em duas linhas.</p>
+<form id="f" autocomplete="off">
+<div class="cols">
+<fieldset>
+<div class="fhead"><h2>Frontal superior (itinerário)</h2><label class="chk"><input type="checkbox" id="bigTop"> Fonte grande em linha única</label></div>
+<div class="row hdr"><span></span><span>Linha 1</span><span>Linha 2 (opcional)</span><span>Efeito</span><span>Seg.</span></div>
+<div id="rows-top"></div>
+</fieldset>
+<fieldset>
+<div class="fhead"><h2>Auxiliar (para-brisa)</h2><label class="chk"><input type="checkbox" id="bigAux"> Fonte grande em linha única</label></div>
+<div class="row hdr"><span></span><span>Linha 1</span><span>Linha 2 (opcional)</span><span>Efeito</span><span>Seg.</span></div>
+<div id="rows-aux"></div>
+</fieldset>
+</div>
+<div class="opts">
+<label>Cor do LED<select id="color"><option value="#f6f1e3">Branco</option><option value="#ffb21a">Âmbar</option><option value="#7dff4f">Verde</option><option value="#45c8ff">Azul</option></select></label>
+<label>Velocidade da rolagem<input type="range" id="speed" min="12" max="80" step="1"></label>
+<label>Empresa<input type="text" id="empresa" maxlength="20"></label>
+<label>Prefixo<input type="text" id="prefixo" maxlength="10"></label>
+<label>Placa<input type="text" id="placa" maxlength="8"></label>
+<label>Tarifa<input type="text" id="tarifa" maxlength="10"></label>
+<label>Cor da carroceria<input type="color" id="body"></label>
+</div>
+<div class="bar">
+<button type="button" class="pri" id="gif">Baixar GIF animado</button>
+<button type="button" id="share">Copiar link do meu letreiro</button>
+<button type="button" id="play">Pausar</button>
+<button type="button" id="restart">Reiniciar</button>
+<button type="button" id="sample">Exemplo</button>
+<button type="button" id="clear">Limpar</button>
+</div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<input type="text" id="shareOut" class="shareout" hidden readonly aria-label="Link do letreiro">
+<p class="note">Letreiro superior 128×16 pontos, auxiliar 64×16. Textos que não cabem rolam automaticamente. Acentos aparecem sem marca, como na maioria dos letreiros reais.</p>
+</form>
+</div>
+</section>
+
+<section class="band stage">
+<div class="wrap">
+<p class="status" id="status" aria-live="polite"></p>
+<div class="bus" id="bus">
+<div class="shell"></div>
+<div class="roof"><i></i><canvas id="cTop" aria-label="Letreiro superior"></canvas><i></i></div>
+<div class="glass">
+<div class="pillar"></div>
+<div class="wiper" style="left:12%"></div><div class="wiper" style="left:56%"></div>
+<div class="aux"><span class="fare" id="fare"></span><canvas id="cAux" aria-label="Letreiro auxiliar"></canvas></div>
+<div class="acc"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="4.5" r="1.6" fill="#fff" stroke="none"/><path d="M11 7v6h5l2 5"/><path d="M11 10h4"/><path d="M8.5 11.5a5 5 0 1 0 7 5.5"/></g></svg></div>
+</div>
+<div class="light l"></div><div class="light r"></div>
+<div class="grille"></div>
+<div class="co" id="co"></div><div class="logo"></div>
+<div class="pfx" id="pfx"></div>
+<div class="bump"><div class="g"></div><div class="fog" style="left:8%"></div><div class="fog" style="right:8%"></div>
+<div class="plate"><b>BRASIL</b><span id="plate"></span></div></div>
+</div>
+<div class="ground"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap prose">
+<h2>Como usar o simulador</h2>
+<p>Cada mensagem tem duas linhas, um efeito e um tempo de exibição. Com apenas a linha 1 preenchida, o texto aparece em fonte grande, ocupando toda a altura do painel, como nos números de linha. Preenchendo as duas linhas, o letreiro mostra o texto menor em dois andares, formato comum para destino e via.</p>
+<ul>
+<li><strong>Fixo:</strong> o texto fica parado e centralizado.</li>
+<li><strong>Rolagem:</strong> o texto atravessa o painel da direita para a esquerda. Textos longos rolam automaticamente.</li>
+<li><strong>Piscar:</strong> o texto acende e apaga, útil para avisos.</li>
+<li><strong>Subir:</strong> o texto entra de baixo para cima e para no centro.</li>
+</ul>
+<p>Use <strong>Baixar GIF animado</strong> para salvar o ciclo completo e postar nas redes, ou <strong>Copiar link</strong> para enviar o seu letreiro pronto para alguém. Quer saber como os letreiros de verdade funcionam? Leia o guia <a href="/guias/como-funcionam-os-letreiros-de-onibus.html">Como funcionam os letreiros eletrônicos de ônibus</a>.</p>
+</div>
+</section>

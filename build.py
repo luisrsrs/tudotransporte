@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Gerador do site Tudo Transporte.
+
+Lê os textos em conteudo/ e paginas/, e gera o site pronto na pasta site/.
+Uso:  python3 build.py
+Não precisa instalar nada além do Python 3.
+"""
+import json, re, shutil, html, datetime as dt
+from pathlib import Path
+from email.utils import format_datetime
+
+ROOT = Path(__file__).parent
+OUT = ROOT / "site"
+CFG = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
+BASE = CFG.get("base", "").rstrip("/")
+URL = CFG["url"].rstrip("/")
+MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+esc = lambda s: html.escape(str(s), quote=True)
+
+
+# ---------- Markdown simples ----------
+def inline(t):
+    t = esc(t)
+    t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m.group(2)}"' + (' rel="noopener" target="_blank"' if m.group(2).startswith("http") else "") + f">{m.group(1)}</a>", t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<!\*)\*(?!\s)(.+?)(?<!\s)\*", r"<em>\1</em>", t)
+    return t
+
+
+def md(text):
+    out, blocks = [], re.split(r"\n\s*\n", text.strip())
+    for b in blocks:
+        lines = b.strip().split("\n")
+        first = lines[0]
+        if first.startswith("### "):
+            out.append(f"<h3>{inline(first[4:])}</h3>")
+        elif first.startswith("## "):
+            out.append(f"<h2>{inline(first[3:])}</h2>")
+        elif all(l.startswith("- ") for l in lines):
+            out.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lines) + "</ul>")
+        elif all(re.match(r"\d+\. ", l) for l in lines):
+            items = [inline(re.sub(r"^\d+\. ", "", l)) for l in lines]
+            out.append("<ol>" + "".join("<li>" + i + "</li>" for i in items) + "</ol>")
+        elif all(l.startswith(">") for l in lines):
+            out.append("<blockquote><p>" + inline(" ".join(l.lstrip("> ") for l in lines)) + "</p></blockquote>")
+        else:
+            out.append(f"<p>{inline(' '.join(lines))}</p>")
+    return "\n".join(out)
+
+
+def read_md(path):
+    raw = path.read_text(encoding="utf-8")
+    meta, body = {}, raw
+    if raw.startswith("---"):
+        _, fm, body = raw.split("---", 2)
+        for l in fm.strip().split("\n"):
+            if ":" in l:
+                k, v = l.split(":", 1)
+                meta[k.strip()] = v.strip().strip('"')
+    meta["slug"] = path.stem
+    meta["body"] = body.strip()
+    return meta
+
+
+def data_br(s):
+    d = dt.date.fromisoformat(s[:10])
+    return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
+
+
+# ---------- Layout ----------
+def page(title, desc, path, body, *, ticker="", extra_head="", extra_js="", jsonld=None, nav=""):
+    canon = URL + path
+    ads = ""
+    if CFG.get("adsense_client"):
+        ads = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={esc(CFG["adsense_client"])}" crossorigin="anonymous"></script>'
+    ga = ""
+    if CFG.get("ga_id"):
+        g = esc(CFG["ga_id"])
+        ga = f'<script async src="https://www.googletagmanager.com/gtag/js?id={g}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{g}");</script>'
+    ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
+    navs = [("Notícias", "/noticias/"), ("Guias", "/guias/"), ("Simulador", "/simulador/"), ("Sobre", "/sobre.html")]
+    nav_html = "".join(f'<a href="{h}"' + (' aria-current="page"' if nav == n else "") + f">{n}</a>" for n, h in navs)
+    full_title = title if title == CFG["nome"] else f"{title} | {CFG['nome']}"
+    doc = f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(full_title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:site_name" content="{esc(CFG['nome'])}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="{esc(CFG['nome'])}" href="/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+{extra_head}{ads}{ga}{ld}
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/" aria-label="{esc(CFG['nome'])} — página inicial"><canvas data-led-logo="{esc(CFG['nome'])}"></canvas></a>
+<nav class="nav" aria-label="Principal">{nav_html}</nav>
+</div></header>
+<div class="ticker" role="marquee" aria-label="Últimas notícias"><div><canvas data-ticker="{esc(ticker)}"></canvas></div></div>
+<main id="conteudo">
+{body}
+</main>
+<footer class="foot band"><div class="wrap">
+<div><p><strong>{esc(CFG['nome'])}</strong> — {esc(CFG['descricao'])}</p><p>© {dt.date.today().year} {esc(CFG['nome'])}. Notícias resumidas com link para a fonte original.</p></div>
+<nav aria-label="Institucional"><a href="/sobre.html">Sobre</a><a href="/contato.html">Contato</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos de uso</a><a href="/rss.xml">RSS</a></nav>
+</div></footer>
+<script src="/assets/led.js"></script>
+{extra_js}
+</body>
+</html>"""
+    if BASE:
+        doc = re.sub(r'(href|src)="/(?!/)', lambda m: f'{m.group(1)}="{BASE}/', doc)
+    return doc
+
+
+def write(rel, content):
+    p = OUT / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(content, encoding="utf-8")
+
+
+def card(p, kind="noticias"):
+    loc = f" · {esc(p['cidade'])}" if p.get("cidade") else ""
+    return f"""<article class="card"><p class="kick">{esc(p.get('categoria', 'Notícia'))}{loc}</p>
+<h3><a href="/{kind}/{p['slug']}.html">{esc(p['titulo'])}</a></h3>
+<p>{esc(p.get('resumo', ''))}</p><p class="meta"><time datetime="{p['data'][:10]}">{data_br(p['data'])}</time></p></article>"""
+
+
+def guide_card(g):
+    return f'<article class="guide"><h3><a href="/guias/{g["slug"]}.html">{esc(g["titulo"])}</a></h3><p>{esc(g.get("resumo", ""))}</p></article>'
+
+
+# ---------- Build ----------
+def build():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    shutil.copytree(ROOT / "assets", OUT / "assets")
+
+    news = sorted((read_md(f) for f in (ROOT / "conteudo/noticias").glob("*.md")), key=lambda p: p["data"], reverse=True)
+    news = [n for n in news if n.get("rascunho", "nao").lower() not in ("sim", "true")]
+    guides = sorted((read_md(f) for f in (ROOT / "conteudo/guias").glob("*.md")), key=lambda p: p.get("ordem", "9"))
+    ticker = "ULTIMAS: " + "   •   ".join(n["titulo"] for n in news[:5]) if news else CFG["nome"]
+    urls = [("/", None)]
+
+    # Início
+    lead, rest = (news[0], news[1:9]) if news else (None, [])
+    hero = ""
+    if lead:
+        loc = f" · {esc(lead['cidade'])}" if lead.get("cidade") else ""
+        hero = f"""<div class="hero"><article><p class="kick">{esc(lead.get('categoria', 'Notícia'))}{loc}</p>
+<h2><a href="/noticias/{lead['slug']}.html">{esc(lead['titulo'])}</a></h2><p class="sum">{esc(lead.get('resumo', ''))}</p>
+<p class="meta"><time datetime="{lead['data'][:10]}">{data_br(lead['data'])}</time></p></article>
+<aside class="promo"><canvas id="demo" aria-label="Letreiro de demonstração"></canvas><h3>Monte o seu letreiro de ônibus</h3>
+<p>Escreva o destino, escolha os efeitos e baixe um GIF animado para postar.</p><a class="btn" href="/simulador/">Abrir o simulador</a></aside></div>"""
+    home = f"""<section class="band"><div class="wrap"><h1 class="sr">{esc(CFG['nome'])}: notícias de ônibus e transporte público</h1>{hero}</div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="sec-h"><h2>Últimas notícias</h2><a href="/noticias/">Ver todas</a></div>
+<div class="grid">{''.join(card(n) for n in rest)}</div></div></section>
+<section class="band guides"><div class="wrap"><div class="sec-h"><h2>Guias do transporte</h2><a href="/guias/">Ver todos</a></div>
+<div class="grid">{''.join(guide_card(g) for g in guides)}</div></div></section>"""
+    demo_js = """<script>{const c=document.getElementById('demo');if(c&&window.LED){const p=LED.Panel(c,96,16,{pitch:6,color:'#f6f1e3'});const M=[{l1:'101'},{l1:'TERMINAL',l2:'CENTRAL'},{l1:'MONTE O SEU',l2:'LETREIRO'}].map(m=>LED.layer(m,true));let i=0,t0=performance.now();const r=matchMedia('(prefers-reduced-motion: reduce)').matches;const f=n=>{requestAnimationFrame(f);if(!r&&n-t0>2600){i=(i+1)%M.length;t0=n}const L=M[i];p.clear();p.blit(L,(96-L.w)>>1,(16-L.h)>>1);p.paint()};requestAnimationFrame(f)}}</script>"""
+    write("index.html", page(CFG["nome"], CFG["descricao"], "/", home, ticker=ticker, extra_js=demo_js,
+                             jsonld={"@context": "https://schema.org", "@type": "WebSite", "name": CFG["nome"], "url": URL + "/"}))
+
+    # Notícias
+    write("noticias/index.html", page("Notícias de ônibus e transporte público", "Todas as notícias sobre ônibus, empresas, linhas e mobilidade urbana no Brasil.", "/noticias/",
+          f'<section class="band"><div class="wrap"><h1>Notícias</h1><p class="lead">Ônibus, empresas, linhas, tarifas e mudanças no transporte público pelo Brasil, resumidos com link para a fonte original.</p><div class="grid">{"".join(card(n) for n in news)}</div></div></section>',
+          ticker=ticker, nav="Notícias"))
+    urls.append(("/noticias/", None))
+    for i, n in enumerate(news):
+        rel = [x for x in news if x is not n][:3]
+        src = ""
+        if n.get("fonte_url"):
+            src = f'<aside class="src"><strong>Fonte</strong>Informações de <a href="{esc(n["fonte_url"])}" rel="noopener" target="_blank">{esc(n.get("fonte_nome", "fonte original"))}</a>. Leia a reportagem completa no site original.</aside>'
+        loc = f" · {esc(n['cidade'])}" if n.get("cidade") else ""
+        body = f"""<section class="band"><article class="art"><p class="crumb"><a href="/">Início</a> › <a href="/noticias/">Notícias</a></p>
+<p class="kick">{esc(n.get('categoria', 'Notícia'))}{loc}</p><h1>{esc(n['titulo'])}</h1><p class="lead">{esc(n.get('resumo', ''))}</p>
+<p class="meta">Publicado em <time datetime="{n['data'][:10]}">{data_br(n['data'])}</time> · Redação {esc(CFG['nome'])}</p>
+<div class="prose">{md(n['body'])}</div>{src}
+<div class="related"><div class="sec-h"><h2>Leia também</h2></div><div class="grid">{''.join(card(r) for r in rel)}</div></div></article></section>"""
+        ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["titulo"], "description": n.get("resumo", ""),
+              "datePublished": n["data"], "author": {"@type": "Organization", "name": CFG["nome"]},
+              "publisher": {"@type": "Organization", "name": CFG["nome"]}, "mainEntityOfPage": URL + f"/noticias/{n['slug']}.html"}
+        write(f"noticias/{n['slug']}.html", page(n["titulo"], n.get("resumo", ""), f"/noticias/{n['slug']}.html", body, ticker=ticker, jsonld=ld, nav="Notícias"))
+        urls.append((f"/noticias/{n['slug']}.html", n["data"][:10]))
+
+    # Guias
+    write("guias/index.html", page("Guias sobre ônibus e transporte público", "Guias explicativos sobre ônibus, letreiros, BRT, eletromobilidade e transporte coletivo no Brasil.", "/guias/",
+          f'<section class="band"><div class="wrap"><h1>Guias</h1><p class="lead">Explicações sobre como o transporte por ônibus funciona no Brasil.</p><div class="grid">{"".join(card(g, "guias") for g in guides)}</div></div></section>',
+          ticker=ticker, nav="Guias"))
+    urls.append(("/guias/", None))
+    for g in guides:
+        body = f"""<section class="band"><article class="art"><p class="crumb"><a href="/">Início</a> › <a href="/guias/">Guias</a></p>
+<p class="kick">Guia</p><h1>{esc(g['titulo'])}</h1><p class="lead">{esc(g.get('resumo', ''))}</p>
+<p class="meta">Atualizado em <time datetime="{g['data'][:10]}">{data_br(g['data'])}</time> · Redação {esc(CFG['nome'])}</p>
+<div class="prose">{md(g['body'])}</div></article></section>"""
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["titulo"], "description": g.get("resumo", ""), "dateModified": g["data"], "author": {"@type": "Organization", "name": CFG["nome"]}}
+        write(f"guias/{g['slug']}.html", page(g["titulo"], g.get("resumo", ""), f"/guias/{g['slug']}.html", body, ticker=ticker, jsonld=ld, nav="Guias"))
+        urls.append((f"/guias/{g['slug']}.html", g["data"][:10]))
+
+    # Simulador
+    sim = (ROOT / "paginas/simulador.html").read_text(encoding="utf-8")
+    write("simulador/index.html", page("Simulador de letreiro de ônibus online", "Crie um letreiro LED de ônibus animado: frontal e auxiliar, efeitos de rolagem e pisca, e baixe como GIF.", "/simulador/", sim,
+          ticker=ticker, nav="Simulador", extra_head='<link rel="stylesheet" href="/assets/simulador.css">', extra_js='<script src="/assets/simulador.js"></script>',
+          jsonld={"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulador de letreiro de ônibus", "applicationCategory": "DesignApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}))
+    urls.append(("/simulador/", None))
+
+    # Páginas institucionais
+    for f in sorted((ROOT / "paginas").glob("*.md")):
+        p = read_md(f)
+        body_md = p["body"].replace("{email}", CFG["email"]).replace("{nome}", CFG["nome"]).replace("{url}", URL)
+        nav = "Sobre" if p["slug"] == "sobre" else ""
+        write(f"{p['slug']}.html", page(p["titulo"], p.get("resumo", p["titulo"]), f"/{p['slug']}.html",
+              f'<section class="band"><article class="art"><h1>{esc(p["titulo"])}</h1><div class="prose">{md(body_md)}</div></article></section>', ticker=ticker, nav=nav))
+        urls.append((f"/{p['slug']}.html", None))
+
+    write("404.html", page("Página não encontrada", "Página não encontrada", "/404.html",
+          '<section class="band"><div class="wrap"><h1>Esse ônibus não passa aqui</h1><p class="lead">A página que você procurou não existe ou mudou de endereço.</p><a class="btn" href="/">Voltar ao início</a></div></section>', ticker=ticker))
+
+    # SEO: sitemap, robots, RSS, ads.txt, CNAME
+    today = dt.date.today().isoformat()
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+          "\n".join(f"<url><loc>{URL}{u}</loc><lastmod>{d or today}</lastmod></url>" for u, d in urls) + "\n</urlset>\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n")
+    items = "".join(f"""<item><title>{esc(n['titulo'])}</title><link>{URL}/noticias/{n['slug']}.html</link><guid>{URL}/noticias/{n['slug']}.html</guid>
+<pubDate>{format_datetime(dt.datetime.fromisoformat(n['data'][:10] + 'T08:00:00-03:00'))}</pubDate><description>{esc(n.get('resumo', ''))}</description></item>""" for n in news[:30])
+    write("rss.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>{esc(CFG["nome"])}</title><link>{URL}/</link><description>{esc(CFG["descricao"])}</description><language>pt-br</language>{items}</channel></rss>\n')
+    if CFG.get("adsense_client"):
+        write("ads.txt", f"google.com, {CFG['adsense_client'].replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
+    if CFG.get("dominio"):
+        write("CNAME", CFG["dominio"] + "\n")
+    write(".nojekyll", "")
+    print(f"Site gerado em {OUT}: {len(news)} notícias, {len(guides)} guias, {len(urls)} páginas no sitemap.")
+
+
+if __name__ == "__main__":
+    build()
