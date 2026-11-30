@@ -2,6 +2,7 @@
 titulo: O que é BRT e por que ele é mais rápido que o ônibus comum
 data: 2026-11-29
 ordem: 3
+secao: Como funciona
 resumo: Faixa exclusiva, estação com embarque em nível e pagamento antes de entrar: entenda os elementos que fazem um BRT funcionar.
 ---
 BRT é a sigla em inglês para *Bus Rapid Transit*, ou transporte rápido por ônibus. A ideia é oferecer uma viagem com a velocidade e a regularidade de um metrô, usando ônibus e custando bem menos para construir. O Brasil tem um papel importante nessa história: a rede criada em **Curitiba nos anos 1970** é considerada uma das primeiras do mundo e inspirou sistemas em dezenas de países.

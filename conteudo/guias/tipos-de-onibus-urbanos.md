@@ -2,6 +2,7 @@
 titulo: Tipos de ônibus urbanos no Brasil: do micro ao biarticulado
 data: 2026-11-29
 ordem: 2
+secao: Como funciona
 resumo: Micro, midi, básico, padron, articulado, superarticulado e biarticulado: o que muda entre cada tipo e onde cada um é usado.
 ---
 Nem todo ônibus é igual. As cidades brasileiras usam vários tamanhos de veículo, escolhidos conforme a demanda da linha, a largura das ruas e o tipo de corredor. Conhecer essas categorias ajuda a entender por que a sua linha usa um modelo e não outro.

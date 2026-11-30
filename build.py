@@ -78,7 +78,8 @@ def page(title, desc, path, body, *, ticker="", extra_head="", extra_js="", json
         g = esc(CFG["ga_id"])
         ga = f'<script async src="https://www.googletagmanager.com/gtag/js?id={g}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{g}");</script>'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
-    navs = [("Notícias", "/noticias/"), ("Guias", "/guias/"), ("Simulador", "/simulador/"), ("Sobre", "/sobre.html")]
+    navs = [("Notícias", "/noticias/"), ("Mapas", "/guias/mapas/"), ("História", "/guias/historia/"), ("Cultura", "/guias/cultura/"),
+            ("Integrações", "/guias/integracoes/"), ("Simulador", "/simulador/"), ("Sobre", "/sobre.html")]
     nav_html = "".join(f'<a href="{h}"' + (' aria-current="page"' if nav == n else "") + f">{n}</a>" for n, h in navs)
     full_title = title if title == CFG["nome"] else f"{title} | {CFG['nome']}"
     doc = f"""<!DOCTYPE html>
@@ -132,13 +133,14 @@ def write(rel, content):
 
 def card(p, kind="noticias"):
     loc = f" · {esc(p['cidade'])}" if p.get("cidade") else ""
-    return f"""<article class="card"><p class="kick">{esc(p.get('categoria', 'Notícia'))}{loc}</p>
+    kick = SECAO_NAME.get(p.get("secao_k"), "Guia") if kind == "guias" else p.get("categoria", "Notícia")
+    return f"""<article class="card"><p class="kick">{esc(kick)}{loc}</p>
 <h3><a href="/{kind}/{p['slug']}.html">{esc(p['titulo'])}</a></h3>
 <p>{esc(p.get('resumo', ''))}</p><p class="meta"><time datetime="{p['data'][:10]}">{data_br(p['data'])}</time></p></article>"""
 
 
 def guide_card(g):
-    return f'<article class="guide"><h3><a href="/guias/{g["slug"]}.html">{esc(g["titulo"])}</a></h3><p>{esc(g.get("resumo", ""))}</p></article>'
+    return f'<article class="guide"><p class="gk">{SECAO_NAME[g["secao_k"]]}</p><h3><a href="/guias/{g["slug"]}.html">{esc(g["titulo"])}</a></h3><p>{esc(g.get("resumo", ""))}</p></article>'
 
 
 
@@ -181,7 +183,7 @@ def sidebar(news, guides, current=None):
     items = [f'<li><a href="/noticias/"{cur if current == "todos" else ""}><span class="ic">{ICON_ALL}</span><span class="nm">Todos</span><span class="ct">{len(news)}</span></a></li>']
     for k, name, _, ic in MODAIS:
         items.append(f'<li><a href="/modal/{k}/"{cur if current == k else ""}><span class="ic">{ic}</span><span class="nm">{name}</span><span class="ct">{counts[k]}</span></a></li>')
-    gl = "".join(f'<a href="/guias/{g["slug"]}.html">{esc(g["titulo"])}</a>' for g in guides[:5])
+    gl = "".join(f'<a href="/guias/{k}/">{n}<span>{sum(1 for g in guides if g.get("secao_k") == k)}</span></a>' for k, n, _ in SECOES) + '<a href="/guias/">Todos os guias</a>'
     return ('<aside class="side" aria-label="Notícias por modal"><h2 class="side-h">Por modal</h2><ul>' + "".join(items) + "</ul>"
             + '<div class="side-g"><h2 class="side-h">Guias</h2>' + gl + "</div></aside>")
 
@@ -189,6 +191,36 @@ def sidebar(news, guides, current=None):
 def with_side(main, side):
     return f'<div class="cols2"><div class="main">{main}</div>{side}</div>'
 
+
+
+# ---------- Seções dos guias ----------
+SECOES = [
+    ("mapas", "Mapas", "Mapas das redes de metrô, trem, VLT e ônibus explicados linha por linha."),
+    ("historia", "História", "Como o transporte público nasceu e mudou as cidades brasileiras."),
+    ("cultura", "Cultura", "Festas, tradições, música e curiosidades sobre trilhos e ônibus."),
+    ("integracoes", "Integrações", "Bilhetes, tarifas e como combinar ônibus, metrô e trem pagando menos."),
+    ("como-funciona", "Como funciona", "Letreiros, tipos de veículos, BRT, eletromobilidade e outros sistemas por dentro."),
+]
+SECAO_NAME = {k: n for k, n, _ in SECOES}
+
+
+def secao_of(g):
+    want = _plain(g.get("secao", ""))
+    for k, n, _ in SECOES:
+        if _plain(n) == want or k == want:
+            return k
+    return "como-funciona"
+
+
+def secao_chips(guides, current=None):
+    out = []
+    for k, n, _ in SECOES:
+        c = sum(1 for g in guides if g["secao_k"] == k)
+        if not c:
+            continue
+        cur = ' aria-current="page"' if current == k else ""
+        out.append(f'<a class="chip" href="/guias/{k}/"{cur}>{n} <span>{c}</span></a>')
+    return '<nav class="chips" aria-label="Seções dos guias">' + "".join(out) + "</nav>"
 
 # ---------- Build ----------
 def build():
@@ -199,7 +231,11 @@ def build():
 
     news = sorted((read_md(f) for f in (ROOT / "conteudo/noticias").glob("*.md")), key=lambda p: p["data"], reverse=True)
     news = [n for n in news if n.get("rascunho", "nao").lower() not in ("sim", "true")]
-    guides = sorted((read_md(f) for f in (ROOT / "conteudo/guias").glob("*.md")), key=lambda p: p.get("ordem", "9"))
+    guides = [read_md(f) for f in (ROOT / "conteudo/guias").glob("*.md")]
+    order = {k: i for i, (k, _, _) in enumerate(SECOES)}
+    for g in guides:
+        g["secao_k"] = secao_of(g)
+    guides.sort(key=lambda g: (g["data"], -order[g["secao_k"]]), reverse=True)
     for n in news:
         n["modais"] = modais_of(n)
     side = lambda cur=None: sidebar(news, guides, cur)
@@ -220,7 +256,7 @@ def build():
     home = f"""<section class="band"><div class="wrap"><h1 class="sr">{esc(CFG['nome'])}: notícias de ônibus e transporte público</h1>{hero}</div></section>
 <section class="band" style="padding-top:0"><div class="wrap">{home_main}</div></section>
 <section class="band guides"><div class="wrap"><div class="sec-h"><h2>Guias do transporte</h2><a href="/guias/">Ver todos</a></div>
-<div class="grid">{''.join(guide_card(g) for g in guides)}</div></div></section>"""
+{secao_chips(guides)}<div class="grid">{''.join(guide_card(g) for g in guides[:6])}</div></div></section>"""
     demo_js = """<script>{const c=document.getElementById('demo');if(c&&window.LED){const p=LED.Panel(c,96,16,{pitch:6,color:'#f6f1e3'});const M=[{l1:'101'},{l1:'TERMINAL',l2:'CENTRAL'},{l1:'MONTE O SEU',l2:'LETREIRO'}].map(m=>LED.layer(m,true));let i=0,t0=performance.now();const r=matchMedia('(prefers-reduced-motion: reduce)').matches;const f=n=>{requestAnimationFrame(f);if(!r&&n-t0>2600){i=(i+1)%M.length;t0=n}const L=M[i];p.clear();p.blit(L,(96-L.w)>>1,(16-L.h)>>1);p.paint()};requestAnimationFrame(f)}}</script>"""
     write("index.html", page(CFG["nome"], CFG["descricao"], "/", home, ticker=ticker, extra_js=demo_js,
                              jsonld={"@context": "https://schema.org", "@type": "WebSite", "name": CFG["nome"], "url": URL + "/"}))
@@ -263,17 +299,30 @@ def build():
         urls.append((f"/noticias/{n['slug']}.html", n["data"][:10]))
 
     # Guias
-    write("guias/index.html", page("Guias sobre ônibus e transporte público", "Guias explicativos sobre ônibus, letreiros, BRT, eletromobilidade e transporte coletivo no Brasil.", "/guias/",
-          f'<section class="band"><div class="wrap"><h1>Guias</h1><p class="lead">Explicações sobre como o transporte por ônibus funciona no Brasil.</p><div class="grid">{"".join(card(g, "guias") for g in guides)}</div></div></section>',
+    groups = ""
+    for k, n, d in SECOES:
+        items = [g for g in guides if g["secao_k"] == k]
+        if items:
+            groups += f'<section class="gsec"><div class="sec-h"><h2>{n}</h2><a href="/guias/{k}/">Ver seção</a></div><p class="meta">{esc(d)}</p><div class="grid">' + "".join(card(g, "guias") for g in items) + "</div></section>"
+    write("guias/index.html", page("Guias sobre transporte público: mapas, história, cultura e integrações", "Mapas, história, cultura e integrações: guias sobre ônibus, trens, metrô e VLT no Brasil.", "/guias/",
+          '<section class="band"><div class="wrap">' + with_side('<h1>Guias</h1><p class="lead">Mapas, história, cultura e integrações: tudo para entender e aproveitar o transporte público no Brasil.</p>' + secao_chips(guides) + groups, side()) + '</div></section>',
           ticker=ticker, nav="Guias"))
     urls.append(("/guias/", None))
+    for k, n, d in SECOES:
+        items = [g for g in guides if g["secao_k"] == k]
+        if not items:
+            continue
+        main = f'<p class="crumb"><a href="/">Início</a> › <a href="/guias/">Guias</a></p><h1>{n}</h1><p class="lead">{esc(d)}</p>' + secao_chips(guides, k) + '<div class="grid">' + "".join(card(g, "guias") for g in items) + "</div>"
+        write(f"guias/{k}/index.html", page(f"{n}: guias de transporte público", f"{d}", f"/guias/{k}/",
+              '<section class="band"><div class="wrap">' + with_side(main, side()) + '</div></section>', ticker=ticker, nav=n))
+        urls.append((f"/guias/{k}/", items[0]["data"][:10]))
     for g in guides:
-        body = f"""<section class="band"><div class="wrap"><div class="cols2"><div class="main"><article class="art"><p class="crumb"><a href="/">Início</a> › <a href="/guias/">Guias</a></p>
-<p class="kick">Guia</p><h1>{esc(g['titulo'])}</h1><p class="lead">{esc(g.get('resumo', ''))}</p>
+        body = f"""<section class="band"><div class="wrap"><div class="cols2"><div class="main"><article class="art"><p class="crumb"><a href="/">Início</a> › <a href="/guias/">Guias</a> › <a href="/guias/{g['secao_k']}/">{SECAO_NAME[g['secao_k']]}</a></p>
+<p class="kick">{SECAO_NAME[g['secao_k']]}</p><h1>{esc(g['titulo'])}</h1><p class="lead">{esc(g.get('resumo', ''))}</p>
 <p class="meta">Atualizado em <time datetime="{g['data'][:10]}">{data_br(g['data'])}</time> · Redação {esc(CFG['nome'])}</p>
 <div class="prose">{md(g['body'])}</div></article></div>{side()}</div></div></section>"""
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["titulo"], "description": g.get("resumo", ""), "dateModified": g["data"], "author": {"@type": "Organization", "name": CFG["nome"]}}
-        write(f"guias/{g['slug']}.html", page(g["titulo"], g.get("resumo", ""), f"/guias/{g['slug']}.html", body, ticker=ticker, jsonld=ld, nav="Guias"))
+        write(f"guias/{g['slug']}.html", page(g["titulo"], g.get("resumo", ""), f"/guias/{g['slug']}.html", body, ticker=ticker, jsonld=ld, nav=SECAO_NAME[g["secao_k"]]))
         urls.append((f"/guias/{g['slug']}.html", g["data"][:10]))
 
     # Simulador

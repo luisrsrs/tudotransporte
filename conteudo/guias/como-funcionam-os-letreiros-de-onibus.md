@@ -2,6 +2,7 @@
 titulo: Como funcionam os letreiros eletrônicos de ônibus
 data: 2026-11-29
 ordem: 1
+secao: Como funciona
 resumo: Do rolo de lona ao painel de LED: onde ficam os letreiros, como são montados ponto a ponto e como o motorista troca o destino.
 ---
 Quem espera no ponto lê o letreiro antes de qualquer outra coisa. É ele que diz o número da linha, o destino e, muitas vezes, por onde o ônibus passa. Por trás dessa informação simples há um pequeno sistema eletrônico com painéis, uma central de controle e uma programação feita pela empresa.

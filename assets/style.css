@@ -104,6 +104,15 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 .empty p{margin:0 0 14px}
 @media(max-width:900px){.cols2{grid-template-columns:minmax(0,1fr);gap:18px}.side{position:static;order:-1}.side-h{border:0;padding:0;font-size:18px}.side ul{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.side li{flex:none;scroll-snap-align:start}.side li a{border:1px solid var(--line);white-space:nowrap;min-height:44px;padding:4px 12px 4px 6px}.side .ic{width:28px;height:28px}.ct{margin-left:4px}.side-g{display:none}}
 
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;margin-bottom:4px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--sky-line);background:light-dark(#fff,#12304d);color:var(--sky-ink);font-weight:600;font-size:15px;text-decoration:none}
+.chip span{font-size:13px;color:var(--mute)}
+.chip:hover{border-color:var(--blue)}
+.chip[aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}.chip[aria-current] span{color:#fff}
+.gk{font:600 13px/1.2 var(--body);color:light-dark(#0a5cc2,#7fbfff);margin:0 0 6px}
+.gsec{margin-top:28px}.gsec .meta{margin:-2px 0 4px}
+.side-g a span{float:right;color:var(--mute);font-size:14px}
+
 /* Rodapé */
 .foot{background:#0e0f11;color:#c9ccd1;font-size:15px}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}

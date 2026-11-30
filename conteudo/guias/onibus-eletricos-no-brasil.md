@@ -2,6 +2,7 @@
 titulo: Ônibus elétricos no Brasil: panorama de 2026
 data: 2026-11-29
 ordem: 4
+secao: Como funciona
 resumo: Vendas quase dobraram em 2026, São Paulo passou de 2 mil elétricos e outras cidades planejam trocar toda a frota. Veja os números e os desafios.
 ---
 O ônibus elétrico deixou de ser novidade de feira e passou a fazer parte da paisagem de algumas cidades brasileiras. Em 2026, o mercado cresceu como nunca, puxado principalmente pela capital paulista, mas com projetos importantes em outros municípios.
