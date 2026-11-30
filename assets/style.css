@@ -113,6 +113,14 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 .gsec{margin-top:28px}.gsec .meta{margin:-2px 0 4px}
 .side-g a span{float:right;color:var(--mute);font-size:14px}
 
+.subnav{background:#005bb8;border-top:1px solid #ffffff22}
+.subnav div{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.subnav a{flex:none;color:#e6f1ff;text-decoration:none;font:500 15px/1 var(--body);padding:12px 10px;border-bottom:3px solid transparent}
+.subnav a.lbl{font-weight:700;color:#fff;padding-left:0}
+.subnav a:hover{color:#fff;border-bottom-color:#ffffff66}
+.subnav a[aria-current]{color:#fff;border-bottom-color:#fff}
+.subnav :focus-visible{outline-color:#fff}
+
 /* Rodapé */
 .foot{background:#0e0f11;color:#c9ccd1;font-size:15px}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}

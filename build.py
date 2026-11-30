@@ -78,9 +78,11 @@ def page(title, desc, path, body, *, ticker="", extra_head="", extra_js="", json
         g = esc(CFG["ga_id"])
         ga = f'<script async src="https://www.googletagmanager.com/gtag/js?id={g}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{g}");</script>'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
-    navs = [("Notícias", "/noticias/"), ("Mapas", "/guias/mapas/"), ("História", "/guias/historia/"), ("Cultura", "/guias/cultura/"),
-            ("Integrações", "/guias/integracoes/"), ("Simulador", "/simulador/"), ("Sobre", "/sobre.html")]
+    navs = [("Notícias", "/noticias/"), ("Rodoviárias", "/rodoviarias/"), ("Cargas", "/cargas/"), ("Tarifas e Diesel", "/tarifas-e-diesel/"),
+            ("Simulador", "/simulador/"), ("Sobre", "/sobre.html")]
     nav_html = "".join(f'<a href="{h}"' + (' aria-current="page"' if nav == n else "") + f">{n}</a>" for n, h in navs)
+    subs = [("Mapas", "/guias/mapas/"), ("História", "/guias/historia/"), ("Cultura", "/guias/cultura/"), ("Integrações", "/guias/integracoes/"), ("Como funciona", "/guias/como-funciona/")]
+    sub_html = '<a class="lbl" href="/guias/"' + (' aria-current="page"' if nav == "Guias" else "") + '>Guias</a>' + "".join(f'<a href="{h}"' + (' aria-current="page"' if nav == n else "") + f">{n}</a>" for n, h in subs)
     full_title = title if title == CFG["nome"] else f"{title} | {CFG['nome']}"
     doc = f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -107,7 +109,7 @@ def page(title, desc, path, body, *, ticker="", extra_head="", extra_js="", json
 <header class="top"><div class="wrap">
 <a class="brand" href="/" aria-label="{esc(CFG['nome'])} — página inicial"><canvas data-led-logo="{esc(CFG['nome'])}"></canvas></a>
 <nav class="nav" aria-label="Principal">{nav_html}</nav>
-</div></header>
+</div><nav class="subnav" aria-label="Guias"><div>{sub_html}</div></nav></header>
 <div class="ticker" role="marquee" aria-label="Últimas notícias"><div><canvas data-ticker="{esc(ticker)}"></canvas></div></div>
 <main id="conteudo">
 {body}
@@ -170,6 +172,8 @@ def _plain(t):
 def modais_of(p):
     """Modal do post: campo 'modal' (pode ter vários, separados por vírgula) ou, se faltar, a categoria."""
     raw = p.get("modal") or p.get("categoria", "")
+    if _plain(raw) in ("nenhum", "-", "nao se aplica"):
+        return []
     out = [_ALIAS[_plain(x)] for x in raw.split(",") if _plain(x) in _ALIAS]
     return list(dict.fromkeys(out)) or ["onibus"]
 
@@ -192,6 +196,25 @@ def with_side(main, side):
     return f'<div class="cols2"><div class="main">{main}</div>{side}</div>'
 
 
+
+
+# ---------- Editorias (abas temáticas) ----------
+EDITORIAS = [
+    ("rodoviarias", "Rodoviárias", "Terminais rodoviários pelo Brasil: obras, reformas, concessões, novas linhas e serviços para o passageiro."),
+    ("cargas", "Cargas", "Transporte de cargas por ferrovia e rodovia: concessões, ANTT, investimentos e o que muda na logística do país."),
+    ("tarifas-e-diesel", "Tarifas e Diesel", "Reajustes de tarifas de ônibus, trens e metrôs nas cidades brasileiras e o preço do diesel, que pesa no custo do transporte."),
+]
+ED_NAME = {k: n for k, n, _ in EDITORIAS}
+
+
+def editorias_of(p):
+    out = []
+    for x in p.get("editoria", "").split(","):
+        w = _plain(x)
+        for k, n, _ in EDITORIAS:
+            if w and (w == k or w == _plain(n)):
+                out.append(k)
+    return out
 
 # ---------- Seções dos guias ----------
 SECOES = [
@@ -238,6 +261,7 @@ def build():
     guides.sort(key=lambda g: (g["data"], -order[g["secao_k"]]), reverse=True)
     for n in news:
         n["modais"] = modais_of(n)
+        n["editorias"] = editorias_of(n)
     side = lambda cur=None: sidebar(news, guides, cur)
     ticker = "ULTIMAS: " + "   •   ".join(n["titulo"] for n in news[:5]) if news else CFG["nome"]
     urls = [("/", None)]
@@ -279,15 +303,35 @@ def build():
         write(f"modal/{k}/index.html", page(f"Notícias de {name}", f"{desc} Notícias de {name} no Brasil.", f"/modal/{k}/",
               '<section class="band"><div class="wrap">' + with_side(main, side(k)) + '</div></section>', ticker=ticker, nav="Notícias", extra_head=head))
 
+    for k, name, desc in EDITORIAS:
+        items = [n for n in news if k in n["editorias"]]
+        if items:
+            content = '<div class="grid">' + "".join(card(n) for n in items) + '</div>'
+            head = ""
+            urls.append((f"/{k}/", items[0]["data"][:10]))
+        else:
+            content = f'<div class="empty"><p>As primeiras notícias de {esc(name)} chegam em breve.</p><a class="btn ghost" href="/noticias/">Ver as últimas notícias</a></div>'
+            head = '<meta name="robots" content="noindex">'
+        main = f'<p class="crumb"><a href="/">Início</a> › <a href="/noticias/">Notícias</a></p><h1>{esc(name)}</h1><p class="lead">{esc(desc)}</p>' + content
+        write(f"{k}/index.html", page(f"{name}: notícias de todo o Brasil", desc, f"/{k}/",
+              '<section class="band"><div class="wrap">' + with_side(main, side()) + '</div></section>', ticker=ticker, nav=name, extra_head=head))
+
     for i, n in enumerate(news):
-        same = [x for x in news if x is not n and set(x["modais"]) & set(n["modais"])]
+        same = [x for x in news if x is not n and (set(x["modais"]) & set(n["modais"]) or set(x["editorias"]) & set(n["editorias"]))]
         rel = (same + [x for x in news if x is not n and x not in same])[:3]
-        m0 = n["modais"][0]
+        m0 = n["modais"][0] if n["modais"] else None
+        if n["editorias"]:
+            e0 = n["editorias"][0]
+            crumb_last = f'<a href="/{e0}/">{ED_NAME[e0]}</a>'
+        elif m0:
+            crumb_last = f'<a href="/modal/{m0}/">{MODAL_NAME[m0]}</a>'
+        else:
+            crumb_last = ""
         src = ""
         if n.get("fonte_url"):
             src = f'<aside class="src"><strong>Fonte</strong>Informações de <a href="{esc(n["fonte_url"])}" rel="noopener" target="_blank">{esc(n.get("fonte_nome", "fonte original"))}</a>. Leia a reportagem completa no site original.</aside>'
         loc = f" · {esc(n['cidade'])}" if n.get("cidade") else ""
-        body = f"""<section class="band"><div class="wrap"><div class="cols2"><div class="main"><article class="art"><p class="crumb"><a href="/">Início</a> › <a href="/noticias/">Notícias</a> › <a href="/modal/{m0}/">{MODAL_NAME[m0]}</a></p>
+        body = f"""<section class="band"><div class="wrap"><div class="cols2"><div class="main"><article class="art"><p class="crumb"><a href="/">Início</a> › <a href="/noticias/">Notícias</a>{" › " + crumb_last if crumb_last else ""}</p>
 <p class="kick">{esc(n.get('categoria', 'Notícia'))}{loc}</p><h1>{esc(n['titulo'])}</h1><p class="lead">{esc(n.get('resumo', ''))}</p>
 <p class="meta">Publicado em <time datetime="{n['data'][:10]}">{data_br(n['data'])}</time> · Redação {esc(CFG['nome'])}</p>
 <div class="prose">{md(n['body'])}</div>{src}
@@ -295,7 +339,7 @@ def build():
         ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["titulo"], "description": n.get("resumo", ""),
               "datePublished": n["data"], "author": {"@type": "Organization", "name": CFG["nome"]},
               "publisher": {"@type": "Organization", "name": CFG["nome"]}, "mainEntityOfPage": URL + f"/noticias/{n['slug']}.html"}
-        write(f"noticias/{n['slug']}.html", page(n["titulo"], n.get("resumo", ""), f"/noticias/{n['slug']}.html", body, ticker=ticker, jsonld=ld, nav="Notícias"))
+        write(f"noticias/{n['slug']}.html", page(n["titulo"], n.get("resumo", ""), f"/noticias/{n['slug']}.html", body, ticker=ticker, jsonld=ld, nav=ED_NAME[n["editorias"][0]] if n["editorias"] else "Notícias"))
         urls.append((f"/noticias/{n['slug']}.html", n["data"][:10]))
 
     # Guias
