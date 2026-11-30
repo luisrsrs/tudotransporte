@@ -2,6 +2,7 @@
 titulo: Onze entidades lançam aliança nacional para propor melhorias no transporte por ônibus
 data: 2026-11-26
 resumo: Grupo lançado em Brasília quer discutir financiamento do transporte público, regras para o setor e a qualidade do serviço oferecido aos passageiros.
+modal: Ônibus
 categoria: Política pública
 cidade: Brasília (DF)
 fonte_nome: Terra Brasil Notícias

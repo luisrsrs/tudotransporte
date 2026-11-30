@@ -54,6 +54,7 @@ Crie um arquivo em `conteudo/noticias/` com o nome `AAAA-MM-DD-titulo-curto.md`:
 titulo: Título da notícia
 data: 2026-11-30
 resumo: Uma ou duas frases que aparecem na lista e no Google.
+modal: Ônibus
 categoria: Frota
 cidade: Curitiba (PR)
 fonte_nome: Nome do site de origem
@@ -63,6 +64,8 @@ Texto em parágrafos. Use ## para subtítulos e - para listas.
 ```
 
 No GitHub pelo celular: abra a pasta `conteudo/noticias` → **Add file → Upload files** → envie o `.md` → **Commit**. O site se atualiza sozinho em 1 a 2 minutos.
+
+O campo `modal` define em qual item da barra lateral a notícia aparece: Ônibus, Trens, Metrô, VLT, BRT ou Rodoviário. Para mais de um, separe por vírgula (ex.: `modal: Trens, Metrô`).
 
 Para deixar uma notícia guardada sem publicar, adicione `rascunho: sim` no cabeçalho.
 

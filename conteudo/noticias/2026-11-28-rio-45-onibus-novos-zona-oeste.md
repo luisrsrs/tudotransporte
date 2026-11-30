@@ -2,6 +2,7 @@
 titulo: Rio recebe 45 ônibus novos e cria quatro linhas na Zona Oeste
 data: 2026-11-28
 resumo: Veículos zero quilômetro atendem seis linhas do Sistema RIO em bairros como Santa Cruz, Cosmos, Sepetiba e Guaratiba; é a primeira leva de 147 previstos.
+modal: Ônibus
 categoria: Frota
 cidade: Rio de Janeiro (RJ)
 fonte_nome: Diário do Transporte

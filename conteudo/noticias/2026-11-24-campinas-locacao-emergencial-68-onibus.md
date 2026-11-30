@@ -2,6 +2,7 @@
 titulo: Campinas vai alugar 68 ônibus em caráter emergencial após articulado partir ao meio
 data: 2026-11-24
 resumo: Medida prevê tirar de circulação 63 veículos acima da idade máxima do contrato; anúncio veio depois de um acidente que deixou dois passageiros feridos.
+modal: Ônibus
 categoria: Segurança
 cidade: Campinas (SP)
 fonte_nome: Hora Campinas

@@ -2,6 +2,7 @@
 titulo: São Paulo tem passeios gratuitos em 200 ônibus iluminados de Natal
 data: 2026-11-27
 resumo: Comboios decorados saem das zonas Leste, Norte e Sul aos fins de semana, e uma linha especial com três ônibus elétricos liga o Parque Dom Pedro II aos pontos iluminados.
+modal: Ônibus
 categoria: Serviço
 cidade: São Paulo (SP)
 fonte_nome: Diário do Transporte

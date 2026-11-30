@@ -79,6 +79,28 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 .src strong{display:block;font-family:var(--cond);font-size:20px;margin-bottom:4px}
 .related{margin-top:36px}
 
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:clamp(24px,4vw,48px);align-items:start}
+.cols2 .art{margin:0}
+.side{position:sticky;top:16px}
+.side-h{font-size:20px;border-top:3px solid var(--ink);padding-top:12px;margin:0 0 8px}
+.side ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.side li a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 10px;border-radius:8px;text-decoration:none;font-weight:600}
+.side li a:hover{background:light-dark(#efece5,#22252a)}
+.side li a[aria-current]{background:var(--red);color:#fff}
+.ic{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;background:light-dark(#f1ede5,#24272c);color:var(--red-ink)}
+.ic svg{width:20px;height:20px}
+.side a[aria-current] .ic{background:#ffffff2b;color:#fff}
+.ct{margin-left:auto;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.side a[aria-current] .ct{color:#fff}
+.side-g{margin-top:28px}
+.side-g a{display:block;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35;text-decoration:none}
+.side-g a:hover{text-decoration:underline}
+.mh{display:flex;align-items:center;gap:14px}
+.ic.big{width:52px;height:52px;border-radius:12px}.ic.big svg{width:32px;height:32px}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:12px;color:var(--mute)}
+.empty p{margin:0 0 14px}
+@media(max-width:900px){.cols2{grid-template-columns:minmax(0,1fr);gap:18px}.side{position:static;order:-1}.side-h{border:0;padding:0;font-size:18px}.side ul{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.side li{flex:none;scroll-snap-align:start}.side li a{border:1px solid var(--line);white-space:nowrap;min-height:44px;padding:4px 12px 4px 6px}.side .ic{width:28px;height:28px}.ct{margin-left:4px}.side-g{display:none}}
+
 /* Rodapé */
 .foot{background:#0e0f11;color:#c9ccd1;font-size:15px}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}

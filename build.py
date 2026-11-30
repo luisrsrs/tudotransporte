@@ -141,6 +141,55 @@ def guide_card(g):
     return f'<article class="guide"><h3><a href="/guias/{g["slug"]}.html">{esc(g["titulo"])}</a></h3><p>{esc(g.get("resumo", ""))}</p></article>'
 
 
+
+# ---------- Modais ----------
+def _I(d):
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+
+
+MODAIS = [
+    ("onibus", "Ônibus", "Linhas, frota, tarifas e empresas de ônibus urbanos e metropolitanos.", _I('<rect x="5" y="3" width="14" height="15" rx="2"/><path d="M5 11h14M8 21v-3M16 21v-3"/><circle cx="8.5" cy="14.5" r=".6"/><circle cx="15.5" cy="14.5" r=".6"/>')),
+    ("trens", "Trens", "Trens metropolitanos e suburbanos: avisos, obras, eventos e novidades.", _I('<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 10h12M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9.5" cy="13.5" r=".6"/><circle cx="14.5" cy="13.5" r=".6"/>')),
+    ("metro", "Metrô", "Linhas de metrô, expansões, avisos de operação e novidades.", _I('<circle cx="12" cy="12" r="9"/><path d="M8 16V8l4 5 4-5v8"/>')),
+    ("vlt", "VLT", "Veículos leves sobre trilhos: operação, obras e novos trechos.", _I('<path d="M9 3h6M12 3v3"/><rect x="5" y="6" width="14" height="12" rx="2"/><path d="M5 11h14M8 21l1-3M16 21l-1-3"/>')),
+    ("brt", "BRT", "Corredores e sistemas BRT: estações, linhas e melhorias.", _I('<rect x="6" y="3" width="12" height="12" rx="2"/><path d="M6 9h12M3 21l3-6M21 21l-3-6M12 17v4"/>')),
+    ("rodoviario", "Rodoviário", "Ônibus intermunicipais e interestaduais, rodoviárias e ANTT.", _I('<path d="M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v3"/>')),
+]
+ICON_ALL = _I('<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>')
+MODAL_NAME = {m[0]: m[1] for m in MODAIS}
+_ALIAS = {"onibus": "onibus", "trem": "trens", "trens": "trens", "metro": "metro", "metros": "metro", "vlt": "vlt", "brt": "brt", "rodoviario": "rodoviario"}
+
+
+def _plain(t):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn").lower().strip()
+
+
+def modais_of(p):
+    """Modal do post: campo 'modal' (pode ter vários, separados por vírgula) ou, se faltar, a categoria."""
+    raw = p.get("modal") or p.get("categoria", "")
+    out = [_ALIAS[_plain(x)] for x in raw.split(",") if _plain(x) in _ALIAS]
+    return list(dict.fromkeys(out)) or ["onibus"]
+
+
+def sidebar(news, guides, current=None):
+    counts = {m[0]: 0 for m in MODAIS}
+    for n in news:
+        for m in n["modais"]:
+            counts[m] += 1
+    cur = ' aria-current="page"'
+    items = [f'<li><a href="/noticias/"{cur if current == "todos" else ""}><span class="ic">{ICON_ALL}</span><span class="nm">Todos</span><span class="ct">{len(news)}</span></a></li>']
+    for k, name, _, ic in MODAIS:
+        items.append(f'<li><a href="/modal/{k}/"{cur if current == k else ""}><span class="ic">{ic}</span><span class="nm">{name}</span><span class="ct">{counts[k]}</span></a></li>')
+    gl = "".join(f'<a href="/guias/{g["slug"]}.html">{esc(g["titulo"])}</a>' for g in guides[:5])
+    return ('<aside class="side" aria-label="Notícias por modal"><h2 class="side-h">Por modal</h2><ul>' + "".join(items) + "</ul>"
+            + '<div class="side-g"><h2 class="side-h">Guias</h2>' + gl + "</div></aside>")
+
+
+def with_side(main, side):
+    return f'<div class="cols2"><div class="main">{main}</div>{side}</div>'
+
+
 # ---------- Build ----------
 def build():
     if OUT.exists():
@@ -151,6 +200,9 @@ def build():
     news = sorted((read_md(f) for f in (ROOT / "conteudo/noticias").glob("*.md")), key=lambda p: p["data"], reverse=True)
     news = [n for n in news if n.get("rascunho", "nao").lower() not in ("sim", "true")]
     guides = sorted((read_md(f) for f in (ROOT / "conteudo/guias").glob("*.md")), key=lambda p: p.get("ordem", "9"))
+    for n in news:
+        n["modais"] = modais_of(n)
+    side = lambda cur=None: sidebar(news, guides, cur)
     ticker = "ULTIMAS: " + "   •   ".join(n["titulo"] for n in news[:5]) if news else CFG["nome"]
     urls = [("/", None)]
 
@@ -164,9 +216,9 @@ def build():
 <p class="meta"><time datetime="{lead['data'][:10]}">{data_br(lead['data'])}</time></p></article>
 <aside class="promo"><canvas id="demo" aria-label="Letreiro de demonstração"></canvas><h3>Monte o seu letreiro de ônibus</h3>
 <p>Escreva o destino, escolha os efeitos e baixe um GIF animado para postar.</p><a class="btn" href="/simulador/">Abrir o simulador</a></aside></div>"""
+    home_main = with_side('<div class="sec-h"><h2>Últimas notícias</h2><a href="/noticias/">Ver todas</a></div><div class="grid">' + "".join(card(n) for n in rest) + '</div>', side())
     home = f"""<section class="band"><div class="wrap"><h1 class="sr">{esc(CFG['nome'])}: notícias de ônibus e transporte público</h1>{hero}</div></section>
-<section class="band" style="padding-top:0"><div class="wrap"><div class="sec-h"><h2>Últimas notícias</h2><a href="/noticias/">Ver todas</a></div>
-<div class="grid">{''.join(card(n) for n in rest)}</div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap">{home_main}</div></section>
 <section class="band guides"><div class="wrap"><div class="sec-h"><h2>Guias do transporte</h2><a href="/guias/">Ver todos</a></div>
 <div class="grid">{''.join(guide_card(g) for g in guides)}</div></div></section>"""
     demo_js = """<script>{const c=document.getElementById('demo');if(c&&window.LED){const p=LED.Panel(c,96,16,{pitch:6,color:'#f6f1e3'});const M=[{l1:'101'},{l1:'TERMINAL',l2:'CENTRAL'},{l1:'MONTE O SEU',l2:'LETREIRO'}].map(m=>LED.layer(m,true));let i=0,t0=performance.now();const r=matchMedia('(prefers-reduced-motion: reduce)').matches;const f=n=>{requestAnimationFrame(f);if(!r&&n-t0>2600){i=(i+1)%M.length;t0=n}const L=M[i];p.clear();p.blit(L,(96-L.w)>>1,(16-L.h)>>1);p.paint()};requestAnimationFrame(f)}}</script>"""
@@ -175,20 +227,35 @@ def build():
 
     # Notícias
     write("noticias/index.html", page("Notícias de ônibus e transporte público", "Todas as notícias sobre ônibus, empresas, linhas e mobilidade urbana no Brasil.", "/noticias/",
-          f'<section class="band"><div class="wrap"><h1>Notícias</h1><p class="lead">Ônibus, trens, metrô e VLT: avisos, eventos, linhas, tarifas e mudanças no transporte público pelo Brasil, resumidos com link para a fonte original.</p><div class="grid">{"".join(card(n) for n in news)}</div></div></section>',
+          '<section class="band"><div class="wrap">' + with_side('<h1>Notícias</h1><p class="lead">Ônibus, trens, metrô e VLT: avisos, eventos, linhas, tarifas e mudanças no transporte público pelo Brasil, resumidos com link para a fonte original.</p><div class="grid">' + "".join(card(n) for n in news) + '</div>', side("todos")) + '</div></section>',
           ticker=ticker, nav="Notícias"))
     urls.append(("/noticias/", None))
+    for k, name, desc, ic in MODAIS:
+        items = [n for n in news if k in n["modais"]]
+        if items:
+            content = '<div class="grid">' + "".join(card(n) for n in items) + '</div>'
+            head = ""
+            urls.append((f"/modal/{k}/", items[0]["data"][:10]))
+        else:
+            content = f'<div class="empty"><p>Ainda não publicamos notícias de {esc(name)}. As primeiras chegam em breve.</p><a class="btn ghost" href="/noticias/">Ver as últimas de todos os modais</a></div>'
+            head = '<meta name="robots" content="noindex">'
+        main = f'<p class="crumb"><a href="/">Início</a> › <a href="/noticias/">Notícias</a></p><h1 class="mh"><span class="ic big">{ic}</span>{esc(name)}</h1><p class="lead">{esc(desc)}</p>' + content
+        write(f"modal/{k}/index.html", page(f"Notícias de {name}", f"{desc} Notícias de {name} no Brasil.", f"/modal/{k}/",
+              '<section class="band"><div class="wrap">' + with_side(main, side(k)) + '</div></section>', ticker=ticker, nav="Notícias", extra_head=head))
+
     for i, n in enumerate(news):
-        rel = [x for x in news if x is not n][:3]
+        same = [x for x in news if x is not n and set(x["modais"]) & set(n["modais"])]
+        rel = (same + [x for x in news if x is not n and x not in same])[:3]
+        m0 = n["modais"][0]
         src = ""
         if n.get("fonte_url"):
             src = f'<aside class="src"><strong>Fonte</strong>Informações de <a href="{esc(n["fonte_url"])}" rel="noopener" target="_blank">{esc(n.get("fonte_nome", "fonte original"))}</a>. Leia a reportagem completa no site original.</aside>'
         loc = f" · {esc(n['cidade'])}" if n.get("cidade") else ""
-        body = f"""<section class="band"><article class="art"><p class="crumb"><a href="/">Início</a> › <a href="/noticias/">Notícias</a></p>
+        body = f"""<section class="band"><div class="wrap"><div class="cols2"><div class="main"><article class="art"><p class="crumb"><a href="/">Início</a> › <a href="/noticias/">Notícias</a> › <a href="/modal/{m0}/">{MODAL_NAME[m0]}</a></p>
 <p class="kick">{esc(n.get('categoria', 'Notícia'))}{loc}</p><h1>{esc(n['titulo'])}</h1><p class="lead">{esc(n.get('resumo', ''))}</p>
 <p class="meta">Publicado em <time datetime="{n['data'][:10]}">{data_br(n['data'])}</time> · Redação {esc(CFG['nome'])}</p>
 <div class="prose">{md(n['body'])}</div>{src}
-<div class="related"><div class="sec-h"><h2>Leia também</h2></div><div class="grid">{''.join(card(r) for r in rel)}</div></div></article></section>"""
+<div class="related"><div class="sec-h"><h2>Leia também</h2></div><div class="grid">{''.join(card(r) for r in rel)}</div></div></article></div>{side(m0)}</div></div></section>"""
         ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["titulo"], "description": n.get("resumo", ""),
               "datePublished": n["data"], "author": {"@type": "Organization", "name": CFG["nome"]},
               "publisher": {"@type": "Organization", "name": CFG["nome"]}, "mainEntityOfPage": URL + f"/noticias/{n['slug']}.html"}
@@ -201,10 +268,10 @@ def build():
           ticker=ticker, nav="Guias"))
     urls.append(("/guias/", None))
     for g in guides:
-        body = f"""<section class="band"><article class="art"><p class="crumb"><a href="/">Início</a> › <a href="/guias/">Guias</a></p>
+        body = f"""<section class="band"><div class="wrap"><div class="cols2"><div class="main"><article class="art"><p class="crumb"><a href="/">Início</a> › <a href="/guias/">Guias</a></p>
 <p class="kick">Guia</p><h1>{esc(g['titulo'])}</h1><p class="lead">{esc(g.get('resumo', ''))}</p>
 <p class="meta">Atualizado em <time datetime="{g['data'][:10]}">{data_br(g['data'])}</time> · Redação {esc(CFG['nome'])}</p>
-<div class="prose">{md(g['body'])}</div></article></section>"""
+<div class="prose">{md(g['body'])}</div></article></div>{side()}</div></div></section>"""
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["titulo"], "description": g.get("resumo", ""), "dateModified": g["data"], "author": {"@type": "Organization", "name": CFG["nome"]}}
         write(f"guias/{g['slug']}.html", page(g["titulo"], g.get("resumo", ""), f"/guias/{g['slug']}.html", body, ticker=ticker, jsonld=ld, nav="Guias"))
         urls.append((f"/guias/{g['slug']}.html", g["data"][:10]))
