@@ -78,7 +78,7 @@ def page(title, desc, path, body, *, ticker="", extra_head="", extra_js="", json
         g = esc(CFG["ga_id"])
         ga = f'<script async src="https://www.googletagmanager.com/gtag/js?id={g}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{g}");</script>'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
-    navs = [("Notícias", "/noticias/"), ("Rodoviárias", "/rodoviarias/"), ("Cargas", "/cargas/"), ("Tarifas e Diesel", "/tarifas-e-diesel/"),
+    navs = [("Notícias", "/noticias/"), ("Rodoviárias", "/rodoviarias/"), ("Cargas", "/cargas/"), ("Tarifas e Diesel", "/tarifas-e-diesel/"), ("Opinião", "/opiniao/"),
             ("Simulador", "/simulador/"), ("Sobre", "/sobre.html")]
     nav_html = "".join(f'<a href="{h}"' + (' aria-current="page"' if nav == n else "") + f">{n}</a>" for n, h in navs)
     subs = [("Mapas", "/guias/mapas/"), ("História", "/guias/historia/"), ("Cultura", "/guias/cultura/"), ("Integrações", "/guias/integracoes/"), ("Como funciona", "/guias/como-funciona/")]
@@ -203,6 +203,7 @@ EDITORIAS = [
     ("rodoviarias", "Rodoviárias", "Terminais rodoviários pelo Brasil: obras, reformas, concessões, novas linhas e serviços para o passageiro."),
     ("cargas", "Cargas", "Transporte de cargas por ferrovia e rodovia: concessões, ANTT, investimentos e o que muda na logística do país."),
     ("tarifas-e-diesel", "Tarifas e Diesel", "Reajustes de tarifas de ônibus, trens e metrôs nas cidades brasileiras e o preço do diesel, que pesa no custo do transporte."),
+    ("opiniao", "Opinião", "Artigos de opinião da redação: reflexões sobre os problemas, os negócios e o futuro do transporte público no Brasil."),
 ]
 ED_NAME = {k: n for k, n, _ in EDITORIAS}
 
@@ -331,12 +332,16 @@ def build():
         if n.get("fonte_url"):
             src = f'<aside class="src"><strong>Fonte</strong>Informações de <a href="{esc(n["fonte_url"])}" rel="noopener" target="_blank">{esc(n.get("fonte_nome", "fonte original"))}</a>. Leia a reportagem completa no site original.</aside>'
         loc = f" · {esc(n['cidade'])}" if n.get("cidade") else ""
+        op = "opiniao" in n["editorias"]
+        op_note = f'<aside class="src"><strong>Opinião</strong>Este artigo expressa a visão da redação do {esc(CFG["nome"])} e convida o leitor à reflexão. Não é uma reportagem.</aside>' if op else ""
+        if op and n.get("fonte_url"):
+            src = f'<aside class="src"><strong>Para saber mais</strong>Contexto em <a href="{esc(n["fonte_url"])}" rel="noopener" target="_blank">{esc(n.get("fonte_nome", "fonte original"))}</a>.</aside>'
         body = f"""<section class="band"><div class="wrap"><div class="cols2"><div class="main"><article class="art"><p class="crumb"><a href="/">Início</a> › <a href="/noticias/">Notícias</a>{" › " + crumb_last if crumb_last else ""}</p>
 <p class="kick">{esc(n.get('categoria', 'Notícia'))}{loc}</p><h1>{esc(n['titulo'])}</h1><p class="lead">{esc(n.get('resumo', ''))}</p>
-<p class="meta">Publicado em <time datetime="{n['data'][:10]}">{data_br(n['data'])}</time> · Redação {esc(CFG['nome'])}</p>
-<div class="prose">{md(n['body'])}</div>{src}
+<p class="meta">{"Artigo de opinião · " if op else ""}Publicado em <time datetime="{n['data'][:10]}">{data_br(n['data'])}</time> · Redação {esc(CFG['nome'])}</p>
+<div class="prose">{md(n['body'])}</div>{op_note}{src}
 <div class="related"><div class="sec-h"><h2>Leia também</h2></div><div class="grid">{''.join(card(r) for r in rel)}</div></div></article></div>{side(m0)}</div></div></section>"""
-        ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["titulo"], "description": n.get("resumo", ""),
+        ld = {"@context": "https://schema.org", "@type": "OpinionNewsArticle" if op else "NewsArticle", "headline": n["titulo"], "description": n.get("resumo", ""),
               "datePublished": n["data"], "author": {"@type": "Organization", "name": CFG["nome"]},
               "publisher": {"@type": "Organization", "name": CFG["nome"]}, "mainEntityOfPage": URL + f"/noticias/{n['slug']}.html"}
         write(f"noticias/{n['slug']}.html", page(n["titulo"], n.get("resumo", ""), f"/noticias/{n['slug']}.html", body, ticker=ticker, jsonld=ld, nav=ED_NAME[n["editorias"][0]] if n["editorias"] else "Notícias"))
