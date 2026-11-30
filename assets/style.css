@@ -3,7 +3,7 @@
    PICTURE: faixa LED âmbar rolando as últimas notícias + simulador do letreiro
    COLOUR and TYPE: papel branco, tinta preta, vermelho de carroceria, LED âmbar; Barlow Condensed + Barlow
    LAYOUT: manchete principal grande, grade de notícias com fios, faixa vermelha de guias, rodapé preto */
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#121316);--panel:light-dark(#fff,#1b1d21);--ink:light-dark(#141517,#eceae6);--mute:light-dark(#5b5f66,#9aa0a8);--line:light-dark(#e2ded6,#2e3237);--red:#c8202b;--red-ink:light-dark(#b01c26,#ff6b73);--cond:"Barlow Condensed",system-ui,sans-serif;--body:Barlow,system-ui,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#121316);--panel:light-dark(#fff,#1b1d21);--ink:light-dark(#141517,#eceae6);--mute:light-dark(#5b5f66,#9aa0a8);--line:light-dark(#e2ded6,#2e3237);--red:#0070e0;--red-ink:light-dark(#0a5cc2,#7fbfff);--blue:#0070e0;--sky:light-dark(#e3f2ff,#0d2236);--sky-ink:light-dark(#0b2545,#e3f2ff);--sky-line:light-dark(#b8dbff,#1f4466);--cond:"Barlow Condensed",system-ui,sans-serif;--body:Barlow,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
@@ -21,14 +21,16 @@ h3{font-size:22px}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 
 /* Cabeçalho: letreiro */
-.top{background:#0e0f11;color:#f2f2f2}
+.top{background:var(--blue);color:#fff}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:10px max(4vw,16px)}
 .brand{display:flex;align-items:center;text-decoration:none;min-height:44px}
 .brand canvas{height:30px;width:auto;image-rendering:pixelated;border-radius:3px}
 .nav{display:flex;flex-wrap:wrap;gap:2px 4px}
-.nav a{font:600 17px/1 var(--body);text-decoration:none;padding:13px 12px;border-radius:6px;color:#e9e9e9}
-.nav a:hover,.nav a[aria-current]{background:#ffffff14;color:#ffcf3a}
-.ticker{background:#000;border-top:1px solid #222;border-bottom:4px solid var(--red)}
+.nav a{font:600 17px/1 var(--body);text-decoration:none;padding:13px 12px;border-radius:6px;color:#fff}
+.nav a:hover{background:#ffffff26}
+.nav a[aria-current]{background:#fff;color:var(--blue)}
+.top :focus-visible{outline-color:#fff}
+.ticker{background:#000;border-bottom:4px solid var(--blue)}
 .ticker div{max-width:1240px;margin:0 auto;padding:8px max(4vw,16px)}
 .ticker canvas{display:block;width:100%;height:auto}
 
@@ -57,12 +59,13 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 .card p{margin:0 0 8px;font-size:16px;color:var(--mute)}
 
 /* Faixa de guias */
-.guides{background:var(--red);color:#fff}
-.guides .sec-h{border-color:#fff}
+.guides{background:var(--sky);color:var(--sky-ink)}
+.guides .sec-h{border-color:var(--sky-ink)}
+.guides .sec-h a{color:var(--sky-ink)}
 .guides .grid{gap:16px}
-.guide{background:#ffffff14;border:1px solid #ffffff30;border-radius:12px;padding:18px}
-.guide h3{color:#fff}
-.guide p{margin:0;color:#ffe9ea;font-size:16px}
+.guide{background:light-dark(#fff,#12304d);border:1px solid var(--sky-line);border-radius:12px;padding:18px;box-shadow:0 1px 2px #0b25450f}
+.guide h3{color:light-dark(#0a4fa3,#9fd0ff)}
+.guide p{margin:0;color:light-dark(#3d5470,#c4d9ee);font-size:16px}
 
 /* Artigo */
 .art{max-width:760px;margin:0 auto}
