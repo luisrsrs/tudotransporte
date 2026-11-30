@@ -175,7 +175,7 @@ def build():
 
     # Notícias
     write("noticias/index.html", page("Notícias de ônibus e transporte público", "Todas as notícias sobre ônibus, empresas, linhas e mobilidade urbana no Brasil.", "/noticias/",
-          f'<section class="band"><div class="wrap"><h1>Notícias</h1><p class="lead">Ônibus, empresas, linhas, tarifas e mudanças no transporte público pelo Brasil, resumidos com link para a fonte original.</p><div class="grid">{"".join(card(n) for n in news)}</div></div></section>',
+          f'<section class="band"><div class="wrap"><h1>Notícias</h1><p class="lead">Ônibus, trens, metrô e VLT: avisos, eventos, linhas, tarifas e mudanças no transporte público pelo Brasil, resumidos com link para a fonte original.</p><div class="grid">{"".join(card(n) for n in news)}</div></div></section>',
           ticker=ticker, nav="Notícias"))
     urls.append(("/noticias/", None))
     for i, n in enumerate(news):

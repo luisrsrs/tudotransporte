@@ -2,7 +2,7 @@
 titulo: Sobre o Tudo Transporte
 resumo: Quem somos e como o Tudo Transporte produz suas notícias e guias sobre ônibus e transporte público.
 ---
-O **{nome}** é um site independente sobre ônibus e transporte público no Brasil. Acompanhamos as novidades das empresas de ônibus, as mudanças em linhas e tarifas, a chegada de novos veículos e os projetos que prometem melhorar a vida de quem depende do transporte coletivo.
+O **{nome}** é um site independente sobre transporte público no Brasil: ônibus, trens, metrô, VLT e BRT. Acompanhamos as novidades das operadoras e secretarias de transporte, avisos e eventos nos sistemas, as mudanças em linhas e tarifas, a chegada de novos veículos e os projetos que prometem melhorar a vida de quem depende do transporte coletivo.
 
 ## O que você encontra aqui
 
