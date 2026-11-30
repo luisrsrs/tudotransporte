@@ -1,7 +1,7 @@
 ---
 titulo: Greve na Viação Miracatiba deixa 24 linhas intermunicipais sem ônibus na Grande SP
 data: 2026-11-30
-resumo: Trabalhadores da Miracatiba pararam na madrugada desta segunda (30); linhas que ligam Cotia, Embu, Taboão e outras cidades a São Paulo e Osasco ficaram sem operação.
+resumo: Paralisação da Miracatiba deixou 24 linhas intermunicipais paradas na manhã desta segunda (30); greve foi suspensa por volta das 12h30 após acordo, e ônibus voltaram aos poucos à tarde.
 modal: Ônibus
 categoria: Greve
 cidade: Região Metropolitana de São Paulo (SP)
@@ -25,3 +25,11 @@ A Artesp, agência estadual que regula o transporte intermunicipal, informou que
 - Linhas da Miracatiba sem operação enquanto durar a paralisação.
 - Linhas das viações Pirajuçara e Raposo Tavares funcionam normalmente e podem servir de alternativa em alguns trajetos.
 - Vale reservar mais tempo para chegar ao trabalho e conferir os canais da Artesp e da EMTU antes de sair.
+
+## Atualização (18h)
+
+A greve foi suspensa por volta das 12h30 desta segunda-feira (30), depois de um acordo entre os trabalhadores e a empresa, e a Artesp confirmou o fim da paralisação. Os ônibus começaram a deixar a garagem de Itapecerica da Serra de forma gradual, e a agência previa a normalização das linhas ao longo da tarde. Segundo o sindicato, o acordo prevê reajuste salarial de 6%, pagamento de PLR de R$ 1.000 e aumento de 10% no vale-alimentação; a empresa não detalhou os termos publicamente.
+
+A Artesp informou ainda que vai abrir processo administrativo para apurar o descumprimento de obrigações contratuais pela interrupção do serviço, o que pode resultar em sanções. Quem pega as linhas da Miracatiba no início da noite ainda pode encontrar intervalos maiores enquanto a frota volta ao normal.
+
+Outras fontes: [Diário do Transporte](https://diariodotransporte.com.br/2026/11/30/rodoviarios-suspendem-greve-da-viacao-miracatiba-apos-acordo-salarial-e-linhas-metropolitanas-sao-retomadas-nesta-segunda-feira-30/), [CNN Brasil](https://www.cnnbrasil.com.br/nacional/sudeste/sp/artesp-confirma-fim-de-greve-de-motoristas-de-onibus-da-viacao-miracatiba/), [Gazeta Brasil](https://gazetabrasil.com.br/brasil/sao-paulo-brasil/2026/11/30/greve-de-onibus-na-grande-sp-chega-ao-fim-apos-acordo-veja-o-que-foi-decidido/).
