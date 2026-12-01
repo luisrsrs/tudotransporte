@@ -14,7 +14,7 @@ O transporte coletivo urbano de Juiz de Fora (MG) parou nesta terça-feira (1º)
 
 Em comunicado aos funcionários, o Consórcio Via JF afirmou que não conseguiu fazer o pagamento por causa de impasses na gestão de repasses financeiros. A empresa pediu desculpas, disse esperar uma solução rápida e informou que aguarda a regularização dos recursos para quitar a parcela, mas não deu nova data. Até as últimas atualizações da manhã, a Prefeitura não havia se manifestado.
 
-Na última informação confirmada pela imprensa local, por volta das 7h30, não havia previsão de fim da paralisação. Durante o dia, uma rádio local noticiou a retomada do serviço, mas o Tudo Transporte não conseguiu confirmar o horário nem se o pagamento foi feito. O texto será atualizado se houver confirmação.
+Até as 8h, segundo a última informação confirmada pela imprensa local, os ônibus continuavam nas garagens e não havia previsão de fim da paralisação nem de nova data para o pagamento. O sindicato também não informou quantos trabalhadores aderiram.
 
 ## O que muda para o passageiro
 
@@ -22,4 +22,4 @@ Na última informação confirmada pela imprensa local, por volta das 7h30, não
 - Antes de sair, confira se as linhas já voltaram a circular nos canais do Consórcio Via JF e da Prefeitura de Juiz de Fora.
 - Quem precisar se deslocar deve considerar táxi, aplicativo ou carona, já que a oferta de ônibus pode seguir reduzida.
 
-Outras fontes: [Acessa.com](https://www.acessa.com/cidade/2026/12/345259-onibus-nao-saem-das-garagens-em-juiz-de-fora-por-falta-de-pagamento-da-primeira-parcela-do-13-salario.html), [Folha JF](https://folhajf.com.br/paralisacao-transporte-coletivo-juiz-de-fora/).
+Outras fontes: [Acessa.com](https://www.acessa.com/cidade/2026/12/345259-onibus-nao-saem-das-garagens-em-juiz-de-fora-por-falta-de-pagamento-da-primeira-parcela-do-13-salario.html), [Folha JF](https://folhajf.com.br/paralisacao-transporte-coletivo-juiz-de-fora/), [O Tempo](https://www.otempo.com.br/cidades/2026/12/1/greve-de-onibus-em-juiz-de-fora-rodoviarios-paralisam-servico-apos-atraso-no-13-salario).
