@@ -1,7 +1,7 @@
 ---
 titulo: Paralisação na BsBus deixa oito regiões do DF sem ônibus por atraso salarial
 data: 2026-12-01
-resumo: Rodoviários da BsBus cruzaram os braços na manhã desta terça (1º) por atraso no adiantamento salarial; Ceilândia, Taguatinga e Brazlândia estão entre as áreas afetadas.
+resumo: Paralisação da BsBus por atraso salarial seguia à tarde desta terça (1º) em oito regiões do DF; empresa pediu ao TRT-10 a volta dos ônibus e GDF não deu data para repasse.
 modal: Ônibus
 categoria: Greve
 cidade: Distrito Federal (DF)
@@ -24,4 +24,15 @@ A BsBus atribui a falta de dinheiro em caixa a repasses atrasados do GDF referen
 - O metrô pode ser alternativa para quem mora perto das estações de Ceilândia e Taguatinga.
 - Acompanhe os avisos da Semob-DF e da BsBus antes de sair de casa.
 
-Outras fontes: [Correio Braziliense](https://www.correiobraziliense.com.br/cidades-df/2026/12/7547089-greve-na-bsbus-deixa-210-mil-passageiros-sem-onibus-em-8-regioes-do-df.html), [Metrópoles](https://www.metropoles.com/distrito-federal/passageiros-enfrentam-transtornos-apos-paralisacao-de-onibus-da-bsbus).
+## Atualização (18h)
+
+Até a última informação confirmada pela imprensa, por volta das 14h, os ônibus da BsBus continuavam parados e não havia previsão de retorno. O sindicato dos rodoviários afirmou que a paralisação deve seguir até o pagamento dos valores atrasados.
+
+Às 10h03, a BsBus protocolou no Tribunal Regional do Trabalho da 10ª Região (TRT-10) um dissídio coletivo de greve. A empresa pede a volta imediata dos trabalhadores, com multa diária ao sindicato, ou, como alternativa, a circulação de ao menos 70% da frota nos horários de pico e 50% no restante do dia. Até as últimas atualizações, não havia notícia de decisão do tribunal.
+
+A Secretaria de Economia do DF atribuiu o atraso nos repasses do Passe Livre Estudantil a dificuldades orçamentárias momentâneas e não informou data para liberar o dinheiro. O reforço emergencial ficou com a Piracicabana, na Estrutural, e a Marechal, em Ceilândia; segundo o GDF, Brazlândia, atendida só pela BsBus, ficou sem reforço.
+
+- Moradores de Brazlândia são os mais afetados, sem ônibus substitutos.
+- Antes de sair na quarta-feira (2), confira os avisos da Semob-DF e da BsBus, pois a situação pode mudar a qualquer momento.
+
+Outras fontes: [Correio Braziliense – ação no TRT-10](https://www.correiobraziliense.com.br/cidades-df/2026/12/7547313-bsbus-recorre-a-justica-para-solicitar-fim-da-paralisacao-dos-rodoviarios.html), [Metrópoles – ação na Justiça](https://www.metropoles.com/distrito-federal/bsbus-aciona-justica-para-retomar-circulacao-de-onibus-apos-paralisacao), [Correio Braziliense](https://www.correiobraziliense.com.br/cidades-df/2026/12/7547089-greve-na-bsbus-deixa-210-mil-passageiros-sem-onibus-em-8-regioes-do-df.html), [Metrópoles](https://www.metropoles.com/distrito-federal/passageiros-enfrentam-transtornos-apos-paralisacao-de-onibus-da-bsbus).
