@@ -1,7 +1,7 @@
 ---
 titulo: Greve na BsBus chega ao segundo dia no DF mesmo com ordem da Justiça para volta dos ônibus
 data: 2026-12-02
-resumo: Ônibus da BsBus seguiam parados na quarta (2) em oito regiões do DF, apesar de liminar do TRT-10; Semob mandou 20 ônibus extras para Brazlândia e empresa pediu audiência de conciliação.
+resumo: Greve da BsBus terminou após acordo entre empresa, sindicato e GDF, e os ônibus voltaram a circular na quinta (3) nas regiões atendidas no oeste do DF.
 modal: Ônibus
 categoria: Greve
 cidade: Distrito Federal (DF)
@@ -24,3 +24,7 @@ O sindicato afirmou ao Metrópoles que ainda não tinha sido notificado da decis
 - Confira os avisos da Semob-DF antes de sair na quinta-feira (3).
 
 Outras fontes: [Metrópoles – conciliação](https://www.metropoles.com/distrito-federal/bsbus-pede-a-justica-audiencia-de-conciliacao-com-os-rodoviarios), [Metrópoles – Brazlândia](https://www.metropoles.com/distrito-federal/semob-anuncia-20-onibus-para-brazlandia-durante-paralisacao-de-rodoviarios), [Jornal de Brasília](https://jornaldebrasilia.com.br/brasilia/celina-leao-anuncia-medidas-legais-apos-rodoviarios-da-bsbus-manterem-greve/), [Correio Braziliense](https://www.correiobraziliense.com.br/cidades-df/2026/12/7547728-rodoviarios-da-bsbus-seguem-em-greve-nesta-quarta-apesar-de-ordem-da-justica.html).
+
+## Atualização (18h de 3/12)
+
+A BsBus anunciou na noite de quarta (2) o fim da greve, depois de um acordo com o sindicato dos rodoviários e com as secretarias de Mobilidade e de Economia do DF. Os ônibus da empresa voltaram a circular nesta quinta-feira (3). Os termos do acordo não foram divulgados. A Secretaria de Economia atribuiu o atraso nos repasses do Passe Livre Estudantil a dificuldades orçamentárias momentâneas. Fonte: [Diário do Transporte](https://diariodotransporte.com.br/2026/12/03/greve-da-bsbus-no-df-e-encerrada-apos-acordo-e-onibus-voltam-a-circular-nesta-quinta-feira-03/).
