@@ -356,6 +356,8 @@ def build():
     print("Preparando imagens...")
     for n in news:
         ph = imagens.foto(n, OUT, n["slug"])
+        if not ph and n["data"][:10] >= "2026-12-06":
+            print(f"  aviso: post sem foto: {n['slug']}")
         n["photo"] = ph
         n["thumb"] = ph[0] if ph else None
         rot = ED_NAME[n["editorias"][0]] if n["editorias"] else n.get("categoria", "")

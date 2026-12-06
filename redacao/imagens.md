@@ -1,5 +1,11 @@
 # Política de imagens (leitura obrigatória antes de usar qualquer foto)
 
+> **REGRA DO DONO (06/12/2026): TODO POST PRECISA TER FOTO REAL.** Notícia, breaking news, opinião e guia. Ordem de busca:
+> 1. foto do próprio local, linha, estação, veículo ou empresa do fato (Wikimedia Commons);
+> 2. se não houver, foto de arquivo relacionada: a estação, a linha, a rodoviária, o tipo de veículo, o porto ou a cidade — com "(foto de arquivo)" na legenda;
+> 3. outras fontes permitidas abaixo.
+> Antes de encerrar, conferir no log do deploy (`grep -E "HTTP |aviso"`) que nenhum post novo ficou "sem foto" e que nenhuma foto falhou; se falhou, trocar e publicar de novo. Post sem foto só se for impossível achar qualquer imagem livre relacionada, e isso precisa ser avisado ao dono na mensagem final.
+
 Objetivo: ter fotos reais e atuais sem risco jurídico. A Lei de Direitos Autorais (Lei 9.610/98) protege toda fotografia; só podemos usar fotos cuja licença permita reuso, sempre com crédito do autor.
 
 ## Fontes permitidas (em ordem de preferência)
@@ -31,7 +37,7 @@ imagem_legenda: Rodoviária Novo Rio, no Rio de Janeiro (foto de arquivo)
 ```
 (Para outras fontes, preencher também `imagem_credito`, `imagem_licenca` e `imagem_fonte`.)
 - O site baixa a foto na publicação (GitHub Actions), reduz para 1200 px e mostra o crédito com link. Se não baixar, usa a capa automática; nada quebra.
-- Sem foto segura: não preencher `imagem`. O site gera uma capa com o título para WhatsApp, redes e Google.
+- Se nenhuma foto livre relacionada existir: não preencher `imagem` (o site gera a capa com o título) e avisar o dono. Isso deve ser exceção.
 
 ## Em caso de reclamação de direitos
 Remover a foto do post imediatamente (apagar os campos `imagem*`), publicar, e avisar o dono.
