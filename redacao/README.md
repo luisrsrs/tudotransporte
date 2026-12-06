@@ -9,6 +9,7 @@ Esta pasta é o "manual da casa". Toda rotina automática (e qualquer pessoa ou 
 | `imagens.md` | Regras jurídicas para fotos: o que pode, o que não pode e como dar crédito |
 | `estilo.md` | Manual de redação: formato do post, títulos, SEO, links internos |
 | `marketing.md` | Distribuição (WhatsApp, redes) e espaços de anúncio |
+| `mapas.md` | Regras dos mapas: geográficos, todas as estações, dados do OpenStreetMap |
 | `pendencias.md` | Fila de pedidos para a equipe de desenvolvimento (só executa com aprovação do dono) |
 
 ## Rotina diária (horário de Brasília)

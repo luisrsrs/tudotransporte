@@ -3,11 +3,11 @@ titulo: Mapa dos trilhos do Rio de Janeiro em 2026: metrô, trens e VLT
 data: 2026-12-06
 ordem: 2
 secao: Mapas
-resumo: As três linhas do MetrôRio, os cinco ramais e três extensões da TrensRJ e o VLT do Centro em um diagrama, com as principais estações, conexões e quem opera cada sistema.
+resumo: As três linhas do MetrôRio, os cinco ramais e três extensões da TrensRJ e o VLT do Centro no mapa real da região, com todas as estações, conexões e quem opera cada sistema.
 ---
-A Região Metropolitana do Rio de Janeiro tem três sistemas sobre trilhos que se encontram no Centro: o **metrô**, os **trens metropolitanos** que vão até a Baixada Fluminense e o **VLT Carioca**. A Central do Brasil é o ponto onde tudo se cruza. O diagrama abaixo mostra as linhas e as principais estações de cada um.
+A Região Metropolitana do Rio de Janeiro tem três sistemas sobre trilhos que se encontram no Centro: o **metrô**, os **trens metropolitanos** que vão até a Baixada Fluminense e o **VLT Carioca**. A Central do Brasil é o ponto onde tudo se cruza. O mapa abaixo mostra o traçado real de cada linha sobre o mapa da região, com todas as estações; logo depois, a lista completa linha por linha.
 
-![Diagrama dos trilhos do Rio de Janeiro com as linhas do metrô, os ramais de trem e o VLT](/assets/mapas/rio-trilhos.svg)
+[[mapa:rio]]
 
 ## Metrô: três linhas, operadas pelo MetrôRio
 
@@ -42,7 +42,7 @@ O governo do estado estuda três expansões em conjunto: a Linha 2 entre Estáci
 2. **Os trens têm intervalos mais longos que o metrô,** principalmente nas extensões a diesel. Confira os horários no site da TrensRJ antes de sair, sobretudo à noite e nos fins de semana.
 3. **Fique de olho nos avisos:** manutenções de fim de semana costumam fechar trechos. No domingo, 13 de dezembro de 2026, por exemplo, não haverá trens na extensão Paracambi.
 
-O diagrama deste guia é uma simplificação feita pela redação, fora de escala e só com as principais estações. Para o mapa oficial completo, consulte os sites do MetrôRio, da TrensRJ e do VLT Carioca. Veja também os mapas dos [trilhos de São Paulo](/guias/mapa-trilhos-sao-paulo-2026.html) e do [metrô de Belo Horizonte](/guias/mapa-metro-belo-horizonte-2026.html), e a história do [Trem do Samba](/guias/trem-do-samba.html).
+O mapa deste guia mostra o traçado real das linhas e todas as estações, com dados do OpenStreetMap, um mapa colaborativo que pode ter pequenas diferenças em relação à operação do dia; para horários e avisos, consulte sempre a operadora. Veja também os mapas dos [trilhos de São Paulo](/guias/mapa-trilhos-sao-paulo-2026.html) e do [metrô de Belo Horizonte](/guias/mapa-metro-belo-horizonte-2026.html), e a história do [Trem do Samba](/guias/trem-do-samba.html).
 
 ## Fontes
 

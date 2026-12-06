@@ -5,9 +5,9 @@ ordem: 3
 secao: Mapas
 resumo: A Linha 1 do metrô de BH, de Novo Eldorado (Contagem) a Vilarinho, estação por estação, com o que mudou em 2026 e as obras da Linha 2 até o Barreiro.
 ---
-O metrô da Região Metropolitana de Belo Horizonte tem hoje uma linha em operação, a **Linha 1**, com **20 estações** entre **Novo Eldorado**, em Contagem, e **Vilarinho**, em Venda Nova. Desde a concessão, quem opera o sistema é a **Metrô BH**. O diagrama abaixo mostra todas as estações na ordem.
+O metrô da Região Metropolitana de Belo Horizonte tem hoje uma linha em operação, a **Linha 1**, com **20 estações** entre **Novo Eldorado**, em Contagem, e **Vilarinho**, em Venda Nova. Desde a concessão, quem opera o sistema é a **Metrô BH**. O mapa abaixo mostra o traçado real da linha sobre o mapa da região, com todas as estações nas posições verdadeiras.
 
-![Diagrama da Linha 1 do Metrô de Belo Horizonte com as 20 estações, de Novo Eldorado a Vilarinho](/assets/mapas/bh-metro-linha-1.svg)
+[[mapa:bh]]
 
 ## As estações, de oeste a norte
 
@@ -33,7 +33,7 @@ A **Central** fica ao lado da Praça da Estação, no Centro. **São Gabriel** e
 
 O sentido do trem é indicado pela estação final: **Novo Eldorado** (para Contagem) ou **Vilarinho** (para Venda Nova). Nos fins de semana de obras, confira os avisos da Metrô BH antes de sair, porque a linha pode funcionar em dois trechos separados.
 
-O diagrama deste guia é uma simplificação feita pela redação, fora de escala. Veja também os mapas dos [trilhos de São Paulo](/guias/mapa-trilhos-sao-paulo-2026.html) e do [Rio de Janeiro](/guias/mapa-trilhos-rio-de-janeiro-2026.html).
+O mapa deste guia mostra o traçado real das linhas e todas as estações, com dados do OpenStreetMap, um mapa colaborativo que pode ter pequenas diferenças em relação à operação do dia; para horários e avisos, consulte sempre a operadora.html) e do [Rio de Janeiro](/guias/mapa-trilhos-rio-de-janeiro-2026.html).
 
 ## Fontes
 

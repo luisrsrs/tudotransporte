@@ -11,7 +11,9 @@ OUT = Path(__file__).resolve().parent.parent / "dados/mapas"
 UA = "TudoTransporte/1.0 (+https://tudotransporte.com.br; contato@tudotransporte.com.br)"
 APIS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
 # Correções de nome (estação mapeada com nome de outro equipamento no OSM)
-NOME_FIX = {"Transfer CPTM-GRU": "Aeroporto-Guarulhos", "Rua Professor Luís Sanches": "João Paulo I"}
+NOME_FIX = {"Transfer CPTM-GRU": "Aeroporto-Guarulhos", "Rua Professor Luís Sanches": "João Paulo I", "Horto": "Horto Florestal", "Terminal José Cândido da Silveira": "José Cândido da Silveira"}
+# Estações ainda em obras que aparecem perto de linhas em operação
+NAO_OPERA = {"bh": {"Nova Suíça", "Amazonas"}}
 
 CIDADES = {
     "sp": (-23.85, -47.00, -23.10, -46.15),
@@ -110,7 +112,10 @@ node["public_transport"="station"]({bb})->.ps;
                 if not nd:
                     continue
                 nm, pos = nome_estacao(nd["lat"], nd["lon"], nd.get("tags", {}).get("name", ""))
+                nm = re.sub(r"^Estação (de Metrô )?", "", nm or "").strip()
                 nm = NOME_FIX.get(nm, nm)
+                if nm in NAO_OPERA.get(slug, ()):
+                    continue
                 if nm and nm not in seen:
                     seen.add(nm)
                     stops.append({"nome": nm, "lat": round(pos[0], 6), "lon": round(pos[1], 6)})

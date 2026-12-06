@@ -33,6 +33,10 @@ def md(text):
     for b in blocks:
         lines = b.strip().split("\n")
         first = lines[0]
+        mg = re.fullmatch(r"\[\[mapa:(\w+)\]\]", first.strip()) if len(lines) == 1 else None
+        if mg:
+            out.append(mapa_html(mg.group(1)))
+            continue
         img = re.fullmatch(r"!\[([^\]]*)\]\(([^)\s]+)\)", first.strip()) if len(lines) == 1 else None
         if img:
             alt, src = img.group(1), img.group(2)
@@ -51,6 +55,35 @@ def md(text):
         else:
             out.append(f"<p>{inline(' '.join(lines))}</p>")
     return "\n".join(out)
+
+
+MAPA_HEAD = '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">'
+MAPA_JS = '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script src="/assets/mapa.js" defer></script>'
+
+
+def mapa_html(slug):
+    """Mapa geográfico interativo + lista completa de estações por linha (dados do OpenStreetMap)."""
+    f = ROOT / f"dados/mapas/{slug}.geojson"
+    if not f.exists():
+        return '<p class="mapa-erro">Mapa em atualização.</p>'
+    dados = json.loads(f.read_text(encoding="utf-8"))
+    def chave(ft):
+        r = ft["properties"].get("ref", "")
+        n = re.match(r"\d+", r)
+        return (0, int(n.group()), r) if n else (1, 0, r or ft["properties"].get("nome", ""))
+    itens = []
+    for ft in sorted(dados["features"], key=chave):
+        p = ft["properties"]
+        r = (p.get("ref") or "").strip()
+        nome = p.get("nome") or r
+        tit = esc((r + " · " if r and r not in nome else "") + nome)
+        est = p.get("estacoes") or []
+        op = f' <span class="op">({esc(p["operador"])})</span>' if p.get("operador") else ""
+        itens.append(f'<li><strong>{tit}</strong>{op} — {len(est)} estações: {esc(" · ".join(s["nome"] for s in est))}</li>')
+    gerado = esc(dados.get("gerado", ""))
+    return (f'<div class="mapa-geo" data-cidade="{slug}" data-geo="/dados/mapas/{slug}.geojson" tabindex="0" aria-label="Mapa interativo das linhas sobre trilhos"></div>'
+            f'<p class="mapa-nota">Traçados e estações nas posições reais, sobre o mapa da região. Use dois dedos ou os botões + e − para aproximar; toque numa estação para ver as linhas. Dados © colaboradores do OpenStreetMap (ODbL), atualizados em {gerado}.</p>'
+            f'<details class="mapa-lista" open><summary>Todas as estações, linha por linha</summary><ul>{"".join(itens)}</ul></details>')
 
 
 def read_md(path):
@@ -307,6 +340,8 @@ def build():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copytree(ROOT / "assets", OUT / "assets")
+    if (ROOT / "dados/mapas").exists():
+        shutil.copytree(ROOT / "dados/mapas", OUT / "dados/mapas")
 
     news = sorted((read_md(f) for f in (ROOT / "conteudo/noticias").glob("*.md")), key=lambda p: p["data"], reverse=True)
     news = [n for n in news if n.get("rascunho", "nao").lower() not in ("sim", "true")]
@@ -437,7 +472,8 @@ def build():
 <p class="meta">Atualizado em <time datetime="{g['data'][:10]}">{data_br(g['data'])}</time> · Redação {esc(CFG['nome'])}</p>
 {share_html(g['titulo'], f"/guias/{g['slug']}.html")}<div class="prose">{md(g['body'])}</div>{share_html(g['titulo'], f"/guias/{g['slug']}.html", fim=True)}</article></div>{side()}</div></div></section>"""
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["titulo"], "description": g.get("resumo", ""), "dateModified": g["data"], "author": {"@type": "Organization", "name": CFG["nome"]}}
-        write(f"guias/{g['slug']}.html", page(g["titulo"], g.get("resumo", ""), f"/guias/{g['slug']}.html", body, ticker=ticker, jsonld=ld, nav=SECAO_NAME[g["secao_k"]], og_image=g.get("og"), og_type="article"))
+        write(f"guias/{g['slug']}.html", page(g["titulo"], g.get("resumo", ""), f"/guias/{g['slug']}.html", body, ticker=ticker, jsonld=ld, nav=SECAO_NAME[g["secao_k"]], og_image=g.get("og"), og_type="article",
+                                                                   extra_head=MAPA_HEAD if "[[mapa:" in g["body"] else "", extra_js=MAPA_JS if "[[mapa:" in g["body"] else ""))
         urls.append((f"/guias/{g['slug']}.html", g["data"][:10]))
 
     # Simulador

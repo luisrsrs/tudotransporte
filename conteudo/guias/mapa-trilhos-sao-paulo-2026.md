@@ -3,11 +3,11 @@ titulo: Mapa dos trilhos de São Paulo em 2026: linhas, cores e operadoras
 data: 2026-12-06
 ordem: 1
 secao: Mapas
-resumo: As 15 linhas de metrô, monotrilho e trem da Grande São Paulo em um diagrama, com estações terminais, operadora de cada uma e o que mudou em 2026.
+resumo: As 15 linhas de metrô, monotrilho e trem da Grande São Paulo no mapa real da região, com todas as estações, operadora de cada uma e o que mudou em 2026.
 ---
-A rede sobre trilhos da Grande São Paulo é a maior do país: são cerca de 400 km de extensão, 15 linhas e 191 estações, segundo o portal Metrô CPTM. Cada linha tem um número e uma cor, e é assim que ela aparece nos mapas, nas placas das estações e nos letreiros dos trens. No diagrama abaixo você vê as 15 linhas, com as estações das pontas e a empresa que opera cada uma.
+A rede sobre trilhos da Grande São Paulo é a maior do país: são cerca de 400 km de extensão, 15 linhas e 191 estações, segundo o portal Metrô CPTM. Cada linha tem um número e uma cor, e é assim que ela aparece nos mapas, nas placas das estações e nos letreiros dos trens. No mapa abaixo você vê o traçado real das linhas sobre o mapa da região, com todas as estações; logo depois, a lista completa de estações de cada linha.
 
-![Diagrama das 15 linhas sobre trilhos da Grande São Paulo, com estações terminais e operadoras](/assets/mapas/sp-trilhos-linhas.svg)
+[[mapa:sp]]
 
 ## O que mudou no mapa em 2026
 
@@ -45,9 +45,9 @@ A rede sobre trilhos da Grande São Paulo é a maior do país: são cerca de 400
 
 ## Dica para quem não conhece a cidade
 
-O sentido do trem é sempre indicado pela **última estação da linha**. Antes de descer à plataforma, confira no diagrama qual é a estação final na direção em que você quer ir. Isso evita a confusão mais comum de quem usa o sistema pela primeira vez.
+O sentido do trem é sempre indicado pela **última estação da linha**. Antes de descer à plataforma, confira no mapa qual é a estação final na direção em que você quer ir. Isso evita a confusão mais comum de quem usa o sistema pela primeira vez.
 
-O diagrama deste guia é uma simplificação feita pela redação, sem as estações intermediárias. As operadoras divulgam o mapa oficial completo em seus sites e nas estações; como a rede mudou bastante em 2026, vale conferir a versão mais recente antes de uma viagem longa. Veja também os mapas dos [trilhos do Rio de Janeiro](/guias/mapa-trilhos-rio-de-janeiro-2026.html) e do [metrô de Belo Horizonte](/guias/mapa-metro-belo-horizonte-2026.html).
+O mapa deste guia mostra o traçado real das linhas e todas as estações, com dados do OpenStreetMap, um mapa colaborativo que pode ter pequenas diferenças em relação à operação do dia; para horários e avisos, consulte sempre a operadora. Veja também os mapas dos [trilhos do Rio de Janeiro](/guias/mapa-trilhos-rio-de-janeiro-2026.html) e do [metrô de Belo Horizonte](/guias/mapa-metro-belo-horizonte-2026.html).
 
 ## Fontes
 
