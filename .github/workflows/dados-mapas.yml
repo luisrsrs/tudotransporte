@@ -1,0 +1,26 @@
+name: Atualizar dados dos mapas
+on:
+  workflow_dispatch:
+    inputs:
+      cidades:
+        description: "Cidades (sp rio bh). Vazio = todas"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  osm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/mapas_osm.py ${{ github.event.inputs.cidades }}
+      - name: Salvar dados no repositório
+        run: |
+          git config user.name "Tudo Transporte (dados)"
+          git config user.email "contato@tudotransporte.com.br"
+          git add dados/mapas
+          git diff --cached --quiet || git commit -m "Dados dos mapas atualizados do OpenStreetMap"
+          git push
