@@ -16,7 +16,7 @@ CIDADES = {
     "rio": (-23.10, -43.85, -22.45, -42.90),
     "bh": (-20.05, -44.15, -19.75, -43.85),
 }
-EXCLUIR = re.compile(r"tur[ií]stic|turismo|maria[- ]fuma|trem de natal|republicano|carga|freight|museu|teleférico|expresso aeroporto|expresso linha|ligeirinho|serra verde", re.I)
+EXCLUIR = re.compile(r"aerom[oó]vel|corcovado|esfeco|efvm|vit[oó]ria.?minas|tur[ií]stic|turismo|maria[- ]fuma|trem de natal|republicano|carga|freight|museu|teleférico|expresso aeroporto|expresso linha|ligeirinho|serra verde", re.I)
 
 
 def overpass(q):
@@ -94,8 +94,12 @@ node["public_transport"="station"]({bb})->.ps;
         if t.get("disused") or t.get("abandoned"):
             continue
         ref = (t.get("ref") or "").strip()
-        chave = ref or nome
-        if not chave:
+        if EXCLUIR.search(ref) or EXCLUIR.search(t.get("operator", "")):
+            continue
+        if t.get("state") in ("proposed", "construction") or t["route"] in ("construction",):
+            continue
+        chave = t["route"].replace("subway", "metro").replace("light_rail", "tram") + ":" + (ref or nome)
+        if not (ref or nome):
             continue
         stops, seen = [], set()
         for m in r.get("members", []):
@@ -112,7 +116,7 @@ node["public_transport"="station"]({bb})->.ps;
             if m["type"] == "way" and m.get("geometry") and not m.get("role", "").startswith("platform"):
                 pts = [(round(p["lon"], 5), round(p["lat"], 5)) for p in m["geometry"]]
                 geom.append(rdp(pts))
-        if not geom:
+        if not geom or len(stops) < 3:
             continue
         info = {"ref": ref, "nome": nome, "cor": t.get("colour", ""), "operador": t.get("operator", ""),
                 "rede": t.get("network", ""), "modo": t["route"], "estacoes": stops, "geom": geom}
@@ -126,7 +130,7 @@ node["public_transport"="station"]({bb})->.ps;
     for chave, L in sorted(linhas.items()):
         feats.append({"type": "Feature", "geometry": {"type": "MultiLineString", "coordinates": L["geom"]},
                       "properties": {k: L[k] for k in ("ref", "nome", "cor", "operador", "rede", "modo", "estacoes")}})
-        print(f"  {chave:28.28} {L['modo']:10} {len(L['estacoes']):3} est.  {L['operador'][:30]}")
+        print(f"  {chave:28.28} {len(L['estacoes']):3} est.  {L['operador'][:30]} | {' · '.join(e['nome'] for e in L['estacoes'])}")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{slug}.geojson").write_text(json.dumps({"type": "FeatureCollection", "fonte": "© colaboradores do OpenStreetMap (ODbL)",
                                                       "gerado": time.strftime("%Y-%m-%d"), "features": feats}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
