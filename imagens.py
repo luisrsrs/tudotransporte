@@ -7,7 +7,7 @@
 - Capa gerada: sem foto (ou se o download falhar), o build desenha uma capa
   1200x630 com o título, usada no WhatsApp, redes sociais e Google.
 """
-import hashlib, io, urllib.request, urllib.error, textwrap
+import hashlib, io, json, re, html as _html, urllib.request, urllib.error, urllib.parse, textwrap
 from pathlib import Path
 
 try:
@@ -25,10 +25,10 @@ CORES = {"cargas": (120, 72, 20), "rodoviarias": (20, 100, 70), "tarifas-e-diese
 AZUL = (0, 92, 200)
 
 
-def _baixar(url):
+def _baixar(url, cache=True):
     CACHE.mkdir(parents=True, exist_ok=True)
     c = CACHE / (hashlib.sha1(url.encode()).hexdigest() + ".bin")
-    if c.exists():
+    if cache and c.exists():
         return c.read_bytes()
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
@@ -41,6 +41,25 @@ def _baixar(url):
     return data
 
 
+LIC_OK = re.compile(r"^(cc0|public domain|pd|domínio público|cc[ -]by(-sa)?( \d\.\d)?( [a-z]{2,3})?)$", re.I)
+
+
+def _commons(nome):
+    """Consulta o Wikimedia Commons: devolve (url_1280, autor, licença, página) se a licença for livre."""
+    nome = nome.strip().removeprefix("File:").removeprefix("Arquivo:")
+    q = urllib.parse.urlencode({"action": "query", "titles": "File:" + nome, "prop": "imageinfo",
+                                "iiprop": "url|extmetadata", "iiurlwidth": 1280, "format": "json"})
+    info = json.loads(_baixar("https://commons.wikimedia.org/w/api.php?" + q, cache=False))
+    page = next(iter(info["query"]["pages"].values()))
+    ii = page["imageinfo"][0]
+    meta = ii.get("extmetadata", {})
+    lic = meta.get("LicenseShortName", {}).get("value", "").strip()
+    if not LIC_OK.match(lic) or re.search(r"\b(nc|nd)\b", lic, re.I):
+        raise ValueError(f"licença não permitida: {lic or 'desconhecida'}")
+    autor = re.sub(r"<[^>]+>", "", _html.unescape(meta.get("Artist", {}).get("value", ""))).strip() or "autor desconhecido"
+    return ii.get("thumburl") or ii["url"], autor[:80], lic, ii.get("descriptionurl", "")
+
+
 def foto(item, out_dir, slug):
     """Baixa e salva a foto do post. Devolve (caminho_publico, largura, altura) ou None."""
     urls = [u.strip() for u in item.get("imagem", "").split("|") if u.strip()]
@@ -50,6 +69,11 @@ def foto(item, out_dir, slug):
         data, err = None, None
         for url in urls:  # aceita URLs alternativas separadas por " | "
             try:
+                if url.lower().startswith("commons:"):
+                    url, autor, lic, pagina = _commons(url.split(":", 1)[1])
+                    item.setdefault("imagem_credito", f"{autor} / Wikimedia Commons")
+                    item.setdefault("imagem_licenca", lic)
+                    item.setdefault("imagem_fonte", pagina)
                 data = _baixar(url)
                 break
             except Exception as e:

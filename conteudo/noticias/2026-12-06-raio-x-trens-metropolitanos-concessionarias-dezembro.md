@@ -7,11 +7,8 @@ categoria: Concessão
 cidade: Brasil
 fonte_nome: Diário do Transporte
 fonte_url: https://diariodotransporte.com.br/2026/12/03/com-apenas-uma-linha-sob-sua-operacao-cptm-prorroga-contrato-para-regularizar-patrimonio-em-meio-a-questionamentos-sobre-trens-cedidos-as-concessionarias/
-imagem: https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/img_8227.jpg
-imagem_credito: Rovena Rosa/Agência Brasil
-imagem_licenca: Uso livre com crédito (Agência Brasil)
-imagem_legenda: Trem da Linha 8-Diamante na estação Lapa, em São Paulo (foto de arquivo, 2022)
-imagem_fonte: https://agenciabrasil.ebc.com.br/foto/2022-03/linha-8-da-cptm-1647542728
+imagem: commons:Pinheiros, Linha 9-Esmeralda da CPTM , São Paulo, Brazil.jpg
+imagem_legenda: Estação Pinheiros da Linha 9-Esmeralda, em São Paulo (foto de arquivo)
 ---
 O fim de 2026 encontra os trens metropolitanos brasileiros num momento de troca de comando. Em São Paulo e no Rio, empresas privadas assumiram linhas que eram públicas, e nem toda transição foi tranquila. No Nordeste, a estatal federal CBTU segue operando e tenta ampliar o atendimento. Veja como está cada operadora.
 

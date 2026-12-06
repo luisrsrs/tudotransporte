@@ -8,11 +8,8 @@ categoria: Serviço
 cidade: Brasil
 fonte_nome: Diário do Transporte
 fonte_url: https://diariodotransporte.com.br/2026/12/05/fim-da-escala-6x1-sem-subsidios-e-prazo-maior-de-transicao-empresas-de-onibus-interestaduais-terao-de-rever-operacoes-precos-das-passagens-e-oferta-de-viagens-preocupam/
-imagem: https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/_dsc5316.jpg
-imagem_credito: Tomaz Silva/Agência Brasil
-imagem_licenca: Uso livre com crédito (Agência Brasil)
-imagem_legenda: Movimento na Rodoviária do Rio no fim de ano (foto de arquivo, 2022)
-imagem_fonte: https://agenciabrasil.ebc.com.br/geral/noticia/2022-12/movimento-na-rodoviaria-do-rio-de-janeiro-se-aproxima-da-pre-pandemia
+imagem: commons:Rodoviária Novo Rio 001.JPG
+imagem_legenda: Rodoviária Novo Rio, no Rio de Janeiro (foto de arquivo)
 ---
 A temporada de viagens de Natal, Ano-Novo e férias escolares já começou nas rodoviárias. As primeiras previsões dos terminais indicam movimento forte na segunda quinzena de dezembro. Neste ano, porém, as empresas de ônibus enfrentam uma novidade: a nova jornada dos motoristas começa justamente no pico.
 

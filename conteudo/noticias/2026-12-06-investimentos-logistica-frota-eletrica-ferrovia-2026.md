@@ -8,6 +8,8 @@ categoria: Eletromobilidade
 cidade: Brasil
 fonte_nome: Transporte Moderno
 fonte_url: https://transportemoderno.com.br/2026/10/16/grupo-de-logistica-investe-r-300-milhoes-para-adquirir-3-500-veiculos-eletricos-ate-2029/
+imagem: commons:Scania Brasil.JPG
+imagem_legenda: Caminhão em rodovia brasileira (foto de arquivo)
 ---
 Num ano de diesel caro e subsídio com prazo para acabar, as empresas de logística estão colocando dinheiro em frotas que gastam menos combustível e em trilhos que tiram caminhões das estradas. Três anúncios recentes ajudam a entender para onde o setor está indo.
 

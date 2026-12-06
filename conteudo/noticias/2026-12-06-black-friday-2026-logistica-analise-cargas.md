@@ -8,11 +8,6 @@ categoria: Indústria
 cidade: Brasil
 fonte_nome: Melhor Investimento (dados Confi/Neotrust)
 fonte_url: https://melhorinvestimento.net/noticias/black-friday-2026-faturamento-4-dias
-imagem: https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2025/11/27/pint0168_0.jpg
-imagem_credito: Paulo Pinto/Agência Brasil
-imagem_licenca: Uso livre com crédito (Agência Brasil)
-imagem_legenda: Loja abre as portas no início da Black Friday em Osasco (SP) (foto de arquivo, 2025)
-imagem_fonte: https://agenciabrasil.ebc.com.br/economia/noticia/2025-11/black-friday-problemas-em-entregas-lideram-reclamacoes
 ---
 A Black Friday de 2026 (27 de novembro) passou, e os números mostram um retrato que interessa diretamente a quem vive de transportar carga: o consumidor comprou **mais vezes, mas gastou menos em cada compra**. Para a logística, isso significa mais pacotes para separar, carregar e entregar, mesmo com faturamento abaixo do esperado.
 

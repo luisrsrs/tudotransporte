@@ -4,13 +4,15 @@ Objetivo: ter fotos reais e atuais sem risco jurídico. A Lei de Direitos Autora
 
 ## Fontes permitidas (em ordem de preferência)
 
-1. **Agência Brasil (EBC)** – agenciabrasil.ebc.com.br. Fotos de livre reprodução com crédito obrigatório no formato `Nome do Fotógrafo/Agência Brasil`.
+1. **Wikimedia Commons (preferencial, automático)** – no campo `imagem`, escreva `commons:Nome do arquivo.jpg` (o nome exato que aparece em commons.wikimedia.org/wiki/File:...). Ao publicar, o site consulta o Commons, **confere a licença** (só aceita CC0, domínio público, CC BY e CC BY-SA; recusa NC/ND), baixa a foto e preenche sozinho o crédito (`Autor / Wikimedia Commons`), a licença e o link. Você só precisa escrever `imagem_legenda`.
+   - Como achar: WebSearch com `allowed_domains: ["commons.wikimedia.org"]` (ex.: "CPTM trem estação File jpg", "Rodoviária Tietê File jpg"). Prefira fotos sem pessoas em primeiro plano. Muitas fotos da Agência Brasil anteriores a 2017 também estão no Commons.
+2. **Agência Brasil (EBC)** – agenciabrasil.ebc.com.br. ATENÇÃO: o site da Agência Brasil bloqueia download automático (HTTP 403) e nós respeitamos esse bloqueio; por isso a foto não aparece se for usada direto. Use a mesma foto pelo Commons quando existir. Fotos de livre reprodução com crédito obrigatório no formato `Nome do Fotógrafo/Agência Brasil`.
    - NÃO usar fotos marcadas "direitos reservados" (agências parceiras internacionais), nem fotos que a Agência Brasil reproduz de terceiros (ex.: "Divulgação/...", "Reprodução/...", "Governo do Rio", "Prefeitura de X"). Só vale quando o crédito termina em `/Agência Brasil`.
    - Como achar: WebSearch com `allowed_domains: ["agenciabrasil.ebc.com.br"]` (ex.: "Agência Brasil trem CPTM", "Agência Brasil rodoviária"). Abrir a matéria ou a página `/foto/...` com WebFetch e pedir a URL literal da imagem e o crédito.
    - URL a usar no campo `imagem`: o arquivo original, no formato `https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/...jpg` (é o link "Download Original" ou o arquivo que aparece dentro da URL da og:image). Não usar as URLs `imagens.ebc.com.br/...=/...` (são assinadas e mudam).
-2. **Wikimedia Commons** – só arquivos com licença CC0, Domínio Público, CC BY ou CC BY-SA. Crédito: `Autor / Wikimedia Commons`; licença: ex. `CC BY-SA 4.0`. Usar a URL do arquivo em `upload.wikimedia.org`.
-3. **Flickr** – só fotos marcadas CC0, Public Domain Mark, CC BY ou CC BY-SA (nada com NC ou ND). Preferir contas oficiais de governos e operadoras que publicam com essas licenças.
-4. **Órgãos públicos com termo de uso explícito** (ex.: Agência Senado, Agência Câmara) – só quando a página disser que o uso é livre com crédito.
+3. **Wikimedia Commons por URL** – só arquivos com licença CC0, Domínio Público, CC BY ou CC BY-SA. Crédito: `Autor / Wikimedia Commons`; licença: ex. `CC BY-SA 4.0`. Usar a URL do arquivo em `upload.wikimedia.org`.
+4. **Flickr** – só fotos marcadas CC0, Public Domain Mark, CC BY ou CC BY-SA (nada com NC ou ND). Preferir contas oficiais de governos e operadoras que publicam com essas licenças.
+5. **Órgãos públicos com termo de uso explícito** (ex.: Agência Senado, Agência Câmara) – só quando a página disser que o uso é livre com crédito.
 
 ## Proibido
 - Fotos de jornais, portais, sites de operadoras ou empresas sem licença explícita, Google Imagens, Instagram, Facebook, X, WhatsApp.
@@ -24,12 +26,10 @@ Objetivo: ter fotos reais e atuais sem risco jurídico. A Lei de Direitos Autora
 - A legenda descreve o que está na foto com palavras próprias; nunca afirmar que a foto é do fato do dia se não for.
 - Campos no cabeçalho do post:
 ```
-imagem: https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/12/05/1000016947.jpg
-imagem_credito: Fernando Frazão/Agência Brasil
-imagem_licenca: Uso livre com crédito (Agência Brasil)
-imagem_legenda: Show na Central do Brasil abre o Trem do Samba 2026
-imagem_fonte: https://agenciabrasil.ebc.com.br/... (página onde a foto foi encontrada)
+imagem: commons:Rodoviária Novo Rio 001.JPG
+imagem_legenda: Rodoviária Novo Rio, no Rio de Janeiro (foto de arquivo)
 ```
+(Para outras fontes, preencher também `imagem_credito`, `imagem_licenca` e `imagem_fonte`.)
 - O site baixa a foto na publicação (GitHub Actions), reduz para 1200 px e mostra o crédito com link. Se não baixar, usa a capa automática; nada quebra.
 - Sem foto segura: não preencher `imagem`. O site gera uma capa com o título para WhatsApp, redes e Google.
 
