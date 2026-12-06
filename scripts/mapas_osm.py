@@ -9,7 +9,9 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "dados/mapas"
 UA = "TudoTransporte/1.0 (+https://tudotransporte.com.br; contato@tudotransporte.com.br)"
-API = "https://overpass-api.de/api/interpreter"
+APIS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
+# Correções de nome (estação mapeada com nome de outro equipamento no OSM)
+NOME_FIX = {"Transfer CPTM-GRU": "Aeroporto-Guarulhos", "Rua Professor Luís Sanches": "João Paulo I"}
 
 CIDADES = {
     "sp": (-23.85, -47.00, -23.10, -46.15),
@@ -21,15 +23,15 @@ EXCLUIR = re.compile(r"aerom[oó]vel|corcovado|esfeco|efvm|vit[oó]ria.?minas|tu
 
 def overpass(q):
     data = urllib.parse.urlencode({"data": q}).encode()
-    for tent in range(4):
+    for tent in range(6):
         try:
-            req = urllib.request.Request(API, data=data, headers={"User-Agent": UA})
+            req = urllib.request.Request(APIS[tent % len(APIS)], data=data, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=300) as r:
                 return json.load(r)
         except Exception as e:
             print("  tentativa", tent + 1, "falhou:", e)
             time.sleep(20 * (tent + 1))
-    raise SystemExit("Overpass indisponível")
+    raise RuntimeError("Overpass indisponível")
 
 
 def dist(a, b):
@@ -108,6 +110,7 @@ node["public_transport"="station"]({bb})->.ps;
                 if not nd:
                     continue
                 nm, pos = nome_estacao(nd["lat"], nd["lon"], nd.get("tags", {}).get("name", ""))
+                nm = NOME_FIX.get(nm, nm)
                 if nm and nm not in seen:
                     seen.add(nm)
                     stops.append({"nome": nm, "lat": round(pos[0], 6), "lon": round(pos[1], 6)})
@@ -121,10 +124,15 @@ node["public_transport"="station"]({bb})->.ps;
         info = {"ref": ref, "nome": nome, "cor": t.get("colour", ""), "operador": t.get("operator", ""),
                 "rede": t.get("network", ""), "modo": t["route"], "estacoes": stops, "geom": geom}
         atual = linhas.get(chave)
-        if not atual or len(stops) > len(atual["estacoes"]):
+        if not atual:
             linhas[chave] = info
-        elif atual:
-            atual["geom"].extend(g for g in geom if g not in atual["geom"])
+            continue
+        # mesma linha em outro sentido ou ramal: junta traçado e estações que faltam
+        principal, outro = (info, atual) if len(stops) > len(atual["estacoes"]) else (atual, info)
+        nomes = {e["nome"] for e in principal["estacoes"]}
+        principal["estacoes"] += [e for e in outro["estacoes"] if e["nome"] not in nomes]
+        principal["geom"] += [g for g in outro["geom"] if g not in principal["geom"]]
+        linhas[chave] = principal
 
     feats = []
     for chave, L in sorted(linhas.items()):
@@ -137,6 +145,13 @@ node["public_transport"="station"]({bb})->.ps;
 
 
 if __name__ == "__main__":
+    falhas = []
     for slug in (sys.argv[1:] or CIDADES):
-        cidade(slug, CIDADES[slug])
+        try:
+            cidade(slug, CIDADES[slug])
+        except Exception as e:
+            print("FALHOU", slug, e)
+            falhas.append(slug)
         time.sleep(15)
+    if falhas:
+        print("Cidades com falha:", falhas)
