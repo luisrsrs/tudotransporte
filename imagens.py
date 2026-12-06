@@ -7,7 +7,7 @@
 - Capa gerada: sem foto (ou se o download falhar), o build desenha uma capa
   1200x630 com o título, usada no WhatsApp, redes sociais e Google.
 """
-import hashlib, io, urllib.request, textwrap
+import hashlib, io, urllib.request, urllib.error, textwrap
 from pathlib import Path
 
 try:
@@ -31,19 +31,32 @@ def _baixar(url):
     if c.exists():
         return c.read_bytes()
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=25) as r:
-        data = r.read(15_000_000)
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            data = r.read(20_000_000)
+    except urllib.error.HTTPError as e:
+        print(f"    HTTP {e.code} em {url[:100]}")
+        raise
     c.write_bytes(data)
     return data
 
 
 def foto(item, out_dir, slug):
     """Baixa e salva a foto do post. Devolve (caminho_publico, largura, altura) ou None."""
-    url = item.get("imagem", "").strip()
-    if not url or Image is None:
+    urls = [u.strip() for u in item.get("imagem", "").split("|") if u.strip()]
+    if not urls or Image is None:
         return None
     try:
-        im = Image.open(io.BytesIO(_baixar(url))).convert("RGB")
+        data, err = None, None
+        for url in urls:  # aceita URLs alternativas separadas por " | "
+            try:
+                data = _baixar(url)
+                break
+            except Exception as e:
+                err = e
+        if data is None:
+            raise err
+        im = Image.open(io.BytesIO(data)).convert("RGB")
         if im.width > 1200:
             im = im.resize((1200, round(im.height * 1200 / im.width)), Image.LANCZOS)
         dest = out_dir / "img/fotos" / f"{slug}.jpg"
