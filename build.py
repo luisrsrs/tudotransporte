@@ -32,7 +32,11 @@ def md(text):
     for b in blocks:
         lines = b.strip().split("\n")
         first = lines[0]
-        if first.startswith("### "):
+        img = re.fullmatch(r"!\[([^\]]*)\]\(([^)\s]+)\)", first.strip()) if len(lines) == 1 else None
+        if img:
+            alt, src = img.group(1), img.group(2)
+            out.append(f'<figure class="mapa"><a href="{esc(src)}" target="_blank" rel="noopener"><img src="{esc(src)}" alt="{esc(alt)}" loading="lazy"></a><figcaption>{inline(alt)} · toque para ampliar</figcaption></figure>')
+        elif first.startswith("### "):
             out.append(f"<h3>{inline(first[4:])}</h3>")
         elif first.startswith("## "):
             out.append(f"<h2>{inline(first[3:])}</h2>")

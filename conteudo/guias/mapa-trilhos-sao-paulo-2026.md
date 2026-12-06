@@ -1,17 +1,20 @@
 ---
 titulo: Mapa dos trilhos de São Paulo em 2026: linhas, cores e operadoras
-data: 2026-11-29
+data: 2026-12-06
 ordem: 1
 secao: Mapas
-resumo: As 15 linhas de metrô, monotrilho e trem da Grande São Paulo, quem opera cada uma e o que mudou em 2026 com as linhas 6-Laranja e 17-Ouro.
+resumo: As 15 linhas de metrô, monotrilho e trem da Grande São Paulo em um diagrama, com estações terminais, operadora de cada uma e o que mudou em 2026.
 ---
-A rede sobre trilhos da Grande São Paulo é a maior do país: são cerca de 400 km de extensão, 15 linhas e 191 estações, segundo o portal Metrô CPTM. Cada linha tem um número e uma cor, e é assim que ela aparece nos mapas, nas placas das estações e nos letreiros dos trens. Neste guia você encontra todas elas, separadas por tipo, com a empresa que opera cada uma.
+A rede sobre trilhos da Grande São Paulo é a maior do país: são cerca de 400 km de extensão, 15 linhas e 191 estações, segundo o portal Metrô CPTM. Cada linha tem um número e uma cor, e é assim que ela aparece nos mapas, nas placas das estações e nos letreiros dos trens. No diagrama abaixo você vê as 15 linhas, com as estações das pontas e a empresa que opera cada uma.
+
+![Diagrama das 15 linhas sobre trilhos da Grande São Paulo, com estações terminais e operadoras](/assets/mapas/sp-trilhos-linhas.svg)
 
 ## O que mudou no mapa em 2026
 
-- **Linha 17-Ouro:** o monotrilho que liga a região do Morumbi ao Aeroporto de Congonhas foi inaugurado em 31 de março de 2026.
-- **Linha 6-Laranja:** o primeiro trecho foi aberto no início de julho de 2026. A linha é operada pela concessionária LinhaUni.
-- **Linhas 11, 12 e 13:** passaram para a concessionária Trivia Trens em julho de 2026. Depois de falhas nos primeiros dias, a CPTM voltou a operar os ramais por um período, e a Trivia retomou a operação de forma gradual a partir de 26 de outubro, sob supervisão da CPTM.
+- **Linha 17-Ouro:** o monotrilho que liga o Morumbi à Washington Luís, com ramal até o Aeroporto de Congonhas, foi inaugurado em 31 de março de 2026.
+- **Linha 6-Laranja:** o primeiro trecho, com seis estações entre **João Paulo I e Perdizes**, abriu em 2 de julho de 2026. A estação Água Branca faz integração com a Linha 7-Rubi e é a mais profunda da América Latina, com 47,8 metros. A linha completa terá 15 estações, da Brasilândia a São Joaquim, com previsão de conclusão em 2027. A operação é da LinhaUni.
+- **Linhas 11, 12 e 13:** passaram para a concessionária Trivia Trens em julho. Depois de falhas nos primeiros dias, a CPTM voltou a operar os ramais por um período. A Trivia retomou de forma gradual em outubro e assumiu a operação comercial completa em 26 de novembro.
+- **Bilhete magnético:** o Metrô deixou de aceitar o bilhete Edmonson em 31 de outubro. Nos trens, ele vale até 31 de dezembro de 2026.
 
 ## Linhas de metrô e monotrilho
 
@@ -20,19 +23,19 @@ A rede sobre trilhos da Grande São Paulo é a maior do país: são cerca de 400
 - **3-Vermelha:** Palmeiras-Barra Funda – Corinthians-Itaquera. Operada pelo Metrô.
 - **4-Amarela:** Luz – Vila Sônia. Operada pela concessionária Motiva Linha 4.
 - **5-Lilás:** Capão Redondo – Chácara Klabin. Operada pela concessionária Motiva Linhas 5 e 17.
-- **6-Laranja:** primeiro trecho aberto em 2026. Operada pela LinhaUni.
+- **6-Laranja:** João Paulo I – Perdizes (primeiro trecho). Operada pela LinhaUni.
 - **15-Prata (monotrilho):** Vila Prudente – Jardim Colonial. Operada pelo Metrô.
-- **17-Ouro (monotrilho):** Morumbi – Aeroporto de Congonhas.
+- **17-Ouro (monotrilho):** Morumbi – Washington Luís, com ramal para o Aeroporto de Congonhas. Operada pela Motiva.
 
 ## Linhas de trem metropolitano
 
 - **7-Rubi:** Palmeiras-Barra Funda – Jundiaí. Operada pela TIC Trens desde novembro de 2025.
-- **8-Diamante:** zona oeste da capital e cidades como Osasco, Barueri e Itapevi. Operada pela ViaMobilidade.
-- **9-Esmeralda:** acompanha a Marginal Pinheiros, de Osasco ao extremo sul. Operada pela ViaMobilidade.
-- **10-Turquesa:** liga o centro ao ABC Paulista, até Rio Grande da Serra. Operada pela CPTM.
-- **11-Coral:** do centro ao Alto Tietê, chegando a Mogi das Cruzes. Em transição para a Trivia Trens.
-- **12-Safira:** atende a zona leste e chega a Itaquaquecetuba e Poá. Em transição para a Trivia Trens.
-- **13-Jade:** liga a zona leste ao Aeroporto de Guarulhos, com o serviço Expresso Aeroporto. Em transição para a Trivia Trens.
+- **8-Diamante:** Júlio Prestes – Itapevi, com extensão até Amador Bueno. Operada pela ViaMobilidade.
+- **9-Esmeralda:** Osasco – Varginha, ao longo da Marginal Pinheiros. Operada pela ViaMobilidade.
+- **10-Turquesa:** Brás – Rio Grande da Serra, ligando o centro ao ABC. Única linha ainda operada pela CPTM.
+- **11-Coral:** Palmeiras-Barra Funda – Estudantes, em Mogi das Cruzes. Operada pela Trivia Trens.
+- **12-Safira:** Brás – Calmon Viana, atendendo a zona leste, Itaquaquecetuba e Poá. Operada pela Trivia Trens.
+- **13-Jade:** Engenheiro Goulart – Aeroporto-Guarulhos, com o serviço Expresso Aeroporto. Operada pela Trivia Trens.
 
 ## Como ler o mapa oficial
 
@@ -42,13 +45,15 @@ A rede sobre trilhos da Grande São Paulo é a maior do país: são cerca de 400
 
 ## Dica para quem não conhece a cidade
 
-O sentido do trem é sempre indicado pela **última estação da linha**. Antes de descer à plataforma, confira no mapa qual é a estação final na direção em que você quer ir. Isso evita a confusão mais comum de quem usa o sistema pela primeira vez.
+O sentido do trem é sempre indicado pela **última estação da linha**. Antes de descer à plataforma, confira no diagrama qual é a estação final na direção em que você quer ir. Isso evita a confusão mais comum de quem usa o sistema pela primeira vez.
 
-As operadoras divulgam o mapa atualizado em seus sites e nas estações. Como a rede mudou bastante em 2026, vale conferir a versão mais recente antes de planejar uma viagem longa.
+O diagrama deste guia é uma simplificação feita pela redação, sem as estações intermediárias. As operadoras divulgam o mapa oficial completo em seus sites e nas estações; como a rede mudou bastante em 2026, vale conferir a versão mais recente antes de uma viagem longa. Veja também os mapas dos [trilhos do Rio de Janeiro](/guias/mapa-trilhos-rio-de-janeiro-2026.html) e do [metrô de Belo Horizonte](/guias/mapa-metro-belo-horizonte-2026.html).
 
 ## Fontes
 
 - [Metrô CPTM: mapa de estações do Metrô e CPTM em 2026](https://www.metrocptm.com.br/veja-o-mapa-de-estacoes-do-metro-e-cptm/)
+- [Band: Linha 6-Laranja é inaugurada com seis estações](https://www.band.com.br/nacional/brasil/linha-6-laranja-e-inaugurada-com-estacao-mais-profunda-da-america-latina)
+- [Atlas Público: Artesp autoriza operação comercial da Trivia nas linhas 11 e 12](https://atlaspublico.com.br/estados/sp/noticias/artesp-autoriza-trivia-trens-a-iniciar-operacao-comercial-105303)
+- [Diário do Transporte: CPTM, linhas concedidas e patrimônio](https://diariodotransporte.com.br/2026/12/03/com-apenas-uma-linha-sob-sua-operacao-cptm-prorroga-contrato-para-regularizar-patrimonio-em-meio-a-questionamentos-sobre-trens-cedidos-as-concessionarias/)
+- [Metrô CPTM: Linha 9-Esmeralda de Osasco a Varginha](https://metrocptm.com.br/linha-9-esmeralda-funciona-com-maiores-intervalos-devido-falha-neste-domingo-6)
 - [Cittamobi: mapa do metrô SP e as linhas de 2026](https://www.cittamobi.com.br/blog/mapa-do-metro-sp-as-linhas-de-2026-e-o-trecho-de-onibus/)
-- [Diário do Transporte: Trivia Trens assume as linhas 11, 12 e 13](https://diariodotransporte.com.br/2026/07/20/trivia-trens-assume-operacoes-das-linhas-11-coral-12-safira-13-jade-e-servico-expresso-aeroporto-a-partir-desta-terca-feira-21/)
-- [Correio da Manhã: Trivia Trens reassume linhas sob supervisão da CPTM](https://www.correiodamanha.com.br/nacional/sao-paulo/estado-de-sao-paulo/2026/10/amp/330185-trivia-trens-reassume-linhas-sob-supervisao-da-cptm.html)
