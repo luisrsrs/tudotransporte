@@ -140,6 +140,38 @@ node["public_transport"="station"]({bb})->.ps;
         principal["geom"] += [g for g in outro["geom"] if g not in principal["geom"]]
         linhas[chave] = principal
 
+    # Estações que estão sobre o traçado mas faltam no cadastro da linha (ex.: paradas omitidas na relação)
+    TIPO = {"subway": {"subway"}, "train": {"train"}, "monorail": {"monorail"}, "light_rail": {"light_rail", "tram"}, "tram": {"tram", "light_rail"}}
+
+    def seg_dist(p, a, b):
+        k = math.cos(math.radians(p[0]))
+        ax, ay, bx, by, px, py = a[0] * k, a[1], b[0] * k, b[1], p[1] * k, p[0]
+        dx, dy = bx - ax, by - ay
+        t = max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy or 1e-18)))
+        return math.hypot(px - (ax + t * dx), py - (ay + t * dy)) * 111_320
+
+    for L in linhas.values():
+        nomes = {e["nome"] for e in L["estacoes"]}
+        for st in stations:
+            tg = st["tags"]
+            if tg.get("disused") or tg.get("abandoned") or "historic" in tg.get("railway", "") or tg.get("construction"):
+                continue
+            tipo = tg.get("station") or ("subway" if tg.get("subway") == "yes" else "train" if tg.get("train") == "yes" else "")
+            if tipo and tipo not in TIPO.get(L["modo"], {L["modo"]}):
+                continue
+            nm = NOME_FIX.get(re.sub(r"^Estação (de Metrô )?", "", tg["name"]).strip(), re.sub(r"^Estação (de Metrô )?", "", tg["name"]).strip())
+            if nm in nomes or nm in NAO_OPERA.get(slug, ()):
+                continue
+            pt = (st["lat"], st["lon"])
+            if any(dist(pt, (e["lat"], e["lon"])) < 250 for e in L["estacoes"]):
+                continue
+            d = min((seg_dist(pt, g[i], g[i + 1]) for g in L["geom"] for i in range(len(g) - 1)), default=1e9)
+            if d < 40:
+                viz = min(range(len(L["estacoes"])), key=lambda i: dist(pt, (L["estacoes"][i]["lat"], L["estacoes"][i]["lon"])))
+                L["estacoes"].insert(viz + 1, {"nome": nm, "lat": round(pt[0], 6), "lon": round(pt[1], 6)})
+                nomes.add(nm)
+                print(f"  + {nm} acrescentada à linha {L['ref'] or L['nome']} (sobre o traçado, a {d:.0f} m)")
+
     feats = []
     for chave, L in sorted(linhas.items()):
         feats.append({"type": "Feature", "geometry": {"type": "MultiLineString", "coordinates": L["geom"]},
