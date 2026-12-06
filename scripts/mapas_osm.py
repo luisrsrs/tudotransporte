@@ -130,7 +130,8 @@ node["public_transport"="station"]({bb})->.ps;
         # mesma linha em outro sentido ou ramal: junta traçado e estações que faltam
         principal, outro = (info, atual) if len(stops) > len(atual["estacoes"]) else (atual, info)
         nomes = {e["nome"] for e in principal["estacoes"]}
-        principal["estacoes"] += [e for e in outro["estacoes"] if e["nome"] not in nomes]
+        principal["estacoes"] += [e for e in outro["estacoes"] if e["nome"] not in nomes and
+                                  all(dist((e["lat"], e["lon"]), (x["lat"], x["lon"])) > 300 for x in principal["estacoes"])]
         principal["geom"] += [g for g in outro["geom"] if g not in principal["geom"]]
         linhas[chave] = principal
 
