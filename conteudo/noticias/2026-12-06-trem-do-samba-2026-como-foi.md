@@ -7,6 +7,11 @@ categoria: Eventos
 cidade: Rio de Janeiro (RJ)
 fonte_nome: Agência Brasil
 fonte_url: https://agenciabrasil.ebc.com.br/cultura/noticia/2026-12/shows-na-central-do-brasil-iniciam-comemoracao-do-trem-do-samba
+imagem: https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/12/05/1000016947.jpg
+imagem_credito: Fernando Frazão/Agência Brasil
+imagem_licenca: Uso livre com crédito (Agência Brasil)
+imagem_legenda: Show na Central do Brasil abre o Trem do Samba 2026, no sábado (5)
+imagem_fonte: https://agenciabrasil.ebc.com.br/cultura/noticia/2026-12/shows-na-central-do-brasil-iniciam-comemoracao-do-trem-do-samba
 ---
 O samba voltou a andar de trem no Rio de Janeiro. No sábado (5), a **31ª edição do Trem do Samba** levou rodas de samba da Central do Brasil até Oswaldo Cruz, na Zona Norte, e encheu o bairro de palcos até a madrugada. A festa celebra o Dia Nacional do Samba, comemorado em 2 de dezembro.
 

@@ -7,6 +7,11 @@ categoria: Serviço
 cidade: São Paulo (SP)
 fonte_nome: CPTM
 fonte_url: https://www.cptm.sp.gov.br/cptm/noticias/expresso-da-linha-10-da-cptm-ganha-extensao-ate-a-estacao-bras-para-compras-de-natal
+imagem: https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/rvrsa_1509210377.jpg
+imagem_credito: Rovena Rosa/Agência Brasil
+imagem_licenca: Uso livre com crédito (Agência Brasil)
+imagem_legenda: Trem metropolitano na Marginal Pinheiros, em São Paulo (foto de arquivo, 2021)
+imagem_fonte: https://agenciabrasil.ebc.com.br/foto/2021-09/trem-da-companhia-paulista-de-trens-metropolitanos-cptm-na-marginal-pinheiros-1631729023
 ---
 Dezembro traz três mudanças para quem usa os trens metropolitanos de São Paulo: o adeus ao bilhete de papel, um expresso para as compras de fim de ano e o tradicional trem decorado de Natal.
 

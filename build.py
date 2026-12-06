@@ -6,6 +6,7 @@ Uso:  python3 build.py
 Não precisa instalar nada além do Python 3.
 """
 import json, re, shutil, html, datetime as dt
+import imagens
 from pathlib import Path
 from email.utils import format_datetime
 
@@ -72,7 +73,7 @@ def data_br(s):
 
 
 # ---------- Layout ----------
-def page(title, desc, path, body, *, ticker="", extra_head="", extra_js="", jsonld=None, nav=""):
+def page(title, desc, path, body, *, ticker="", extra_head="", extra_js="", jsonld=None, nav="", og_image=None, og_type="website"):
     canon = URL + path
     ads = ""
     if CFG.get("adsense_client"):
@@ -101,6 +102,14 @@ def page(title, desc, path, body, *, ticker="", extra_head="", extra_js="", json
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canon}">
 <meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="{og_type}">
+<meta property="og:image" content="{URL + (og_image or "/assets/og-padrao.jpg")}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{URL + (og_image or "/assets/og-padrao.jpg")}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{esc(CFG['nome'])}" href="/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,6 +132,7 @@ def page(title, desc, path, body, *, ticker="", extra_head="", extra_js="", json
 <nav aria-label="Institucional"><a href="/sobre.html">Sobre</a><a href="/contato.html">Contato</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos de uso</a><a href="/rss.xml">RSS</a></nav>
 </div></footer>
 <script src="/assets/led.js"></script>
+<script src="/assets/share.js" defer></script>
 {extra_js}
 </body>
 </html>"""
@@ -140,9 +150,50 @@ def write(rel, content):
 def card(p, kind="noticias"):
     loc = f" · {esc(p['cidade'])}" if p.get("cidade") else ""
     kick = SECAO_NAME.get(p.get("secao_k"), "Guia") if kind == "guias" else p.get("categoria", "Notícia")
-    return f"""<article class="card"><p class="kick">{esc(kick)}{loc}</p>
+    th = f'<a class="thumb" href="/{kind}/{p['slug']}.html" tabindex="-1" aria-hidden="true"><img src="{p['thumb']}" alt="" loading="lazy" width="1200" height="675"></a>' if p.get("thumb") else ""
+    return f"""<article class="card{' has-thumb' if th else ''}">{th}<p class="kick">{esc(kick)}{loc}</p>
 <h3><a href="/{kind}/{p['slug']}.html">{esc(p['titulo'])}</a></h3>
 <p>{esc(p.get('resumo', ''))}</p><p class="meta"><time datetime="{p['data'][:10]}">{data_br(p['data'])}</time></p></article>"""
+
+
+def hero_html(n):
+    ph = n.get("photo")
+    if not ph:
+        return ""
+    leg = esc(n.get("imagem_legenda", ""))
+    cred = esc(n.get("imagem_credito", ""))
+    lic = esc(n.get("imagem_licenca", ""))
+    fonte = n.get("imagem_fonte", "")
+    credito = f'Foto: {cred}' + (f' ({lic})' if lic else "")
+    if fonte:
+        credito = f'<a href="{esc(fonte)}" rel="noopener nofollow" target="_blank">{credito}</a>'
+    return f'<figure class="hero"><img src="{ph[0]}" alt="{leg or esc(n["titulo"])}" width="{ph[1]}" height="{ph[2]}" fetchpriority="high"><figcaption>{leg + " · " if leg else ""}{credito}</figcaption></figure>'
+
+
+SHARE_ICONS = {
+    "wa": '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm4.9 12.7c-.2.6-1.2 1.1-1.7 1.2-.4 0-.9.2-3-.6-2.5-1-4.1-3.6-4.2-3.8-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.3.5-.3.6-.3h.5c.1 0 .4 0 .6.4l.8 1.9c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3 0 .1 0 .6-.2 1.2Z"/>',
+    "fb": '<path d="M14 8h2.5V4.6H14c-2.4 0-4 1.7-4 4.1V11H7.5v3.4H10V21h3.4v-6.6h2.7l.5-3.4h-3.2V9c0-.6.3-1 .6-1Z"/>',
+    "x": '<path d="M4 4h4.6l3.8 5.3L17 4h3l-6.2 7 6.7 9h-4.6l-4.1-5.6L6.7 20h-3l6.6-7.5L4 4Z"/>',
+    "tg": '<path d="M20.7 4.3 3.4 11c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 1.7 5.2c.2.6.1.8.7.8.4 0 .6-.2.9-.4l2.1-2 4.4 3.2c.8.5 1.4.2 1.6-.8l2.9-13.6c.3-1.2-.4-1.7-1.3-1.3ZM8.6 13.6l9.6-6.1c.5-.3.9-.1.5.2l-8 7.3-.3 3.4-1.8-4.8Z"/>',
+    "in": '<path d="M5 9h3v11H5V9Zm1.5-5a1.7 1.7 0 1 1 0 3.5 1.7 1.7 0 0 1 0-3.5ZM10 9h2.9v1.5c.4-.8 1.4-1.7 3-1.7 3.1 0 3.7 2 3.7 4.7V20h-3v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20H10V9Z"/>',
+    "lk": '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+}
+
+
+def share_html(titulo, path, fim=False):
+    from urllib.parse import quote
+    u = URL + path
+    t, uq = quote(titulo), quote(u)
+    links = [("wa", "WhatsApp", f"https://api.whatsapp.com/send?text={quote(titulo + ' ' + u)}"),
+             ("fb", "Facebook", f"https://www.facebook.com/sharer/sharer.php?u={uq}"),
+             ("x", "X", f"https://twitter.com/intent/tweet?text={t}&url={uq}"),
+             ("tg", "Telegram", f"https://t.me/share/url?url={uq}&text={t}"),
+             ("in", "LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={uq}")]
+    ico = lambda k: f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">{SHARE_ICONS[k]}</svg>'
+    a = "".join(f'<a class="sh sh-{k}" href="{h}" target="_blank" rel="noopener nofollow" aria-label="Compartilhar no {n}">{ico(k)}<span>{n}</span></a>' for k, n, h in links)
+    a += f'<button type="button" class="sh sh-lk" data-url="{esc(u)}" data-title="{esc(titulo)}" aria-label="Copiar link">{ico("lk")}<span>Copiar link</span></button>'
+    lab = "Gostou? Compartilhe" if fim else "Compartilhe"
+    return f'<div class="share{" share-fim" if fim else ""}" role="group" aria-label="Compartilhar"><span class="share-l">{lab}</span>{a}</div>'
 
 
 def guide_card(g):
@@ -267,6 +318,15 @@ def build():
     for n in news:
         n["modais"] = modais_of(n)
         n["editorias"] = editorias_of(n)
+    print("Preparando imagens...")
+    for n in news:
+        ph = imagens.foto(n, OUT, n["slug"])
+        n["photo"] = ph
+        n["thumb"] = ph[0] if ph else None
+        rot = ED_NAME[n["editorias"][0]] if n["editorias"] else n.get("categoria", "")
+        n["og"] = imagens.capa(n["titulo"], rot, OUT, n["slug"], n["editorias"][0] if n["editorias"] else None, ph[0] if ph else None)
+    for g in guides:
+        g["og"] = imagens.capa(g["titulo"], SECAO_NAME[g["secao_k"]], OUT, "guia-" + g["slug"])
     side = lambda cur=None: sidebar(news, guides, cur)
     ticker = "ULTIMAS: " + "   •   ".join(n["titulo"] for n in news[:5]) if news else CFG["nome"]
     urls = [("/", None)]
@@ -343,12 +403,14 @@ def build():
         body = f"""<section class="band"><div class="wrap"><div class="cols2"><div class="main"><article class="art"><p class="crumb"><a href="/">Início</a> › <a href="/noticias/">Notícias</a>{" › " + crumb_last if crumb_last else ""}</p>
 <p class="kick">{esc(n.get('categoria', 'Notícia'))}{loc}</p><h1>{esc(n['titulo'])}</h1><p class="lead">{esc(n.get('resumo', ''))}</p>
 <p class="meta">{"Artigo de opinião · " if op else ""}Publicado em <time datetime="{n['data'][:10]}">{data_br(n['data'])}</time> · Redação {esc(CFG['nome'])}</p>
-<div class="prose">{md(n['body'])}</div>{op_note}{src}
+{hero_html(n)}{share_html(n['titulo'], f"/noticias/{n['slug']}.html")}<div class="prose">{md(n['body'])}</div>{op_note}{src}{share_html(n['titulo'], f"/noticias/{n['slug']}.html", fim=True)}
 <div class="related"><div class="sec-h"><h2>Leia também</h2></div><div class="grid">{''.join(card(r) for r in rel)}</div></div></article></div>{side(m0)}</div></div></section>"""
         ld = {"@context": "https://schema.org", "@type": "OpinionNewsArticle" if op else "NewsArticle", "headline": n["titulo"], "description": n.get("resumo", ""),
               "datePublished": n["data"], "author": {"@type": "Organization", "name": CFG["nome"]},
-              "publisher": {"@type": "Organization", "name": CFG["nome"]}, "mainEntityOfPage": URL + f"/noticias/{n['slug']}.html"}
-        write(f"noticias/{n['slug']}.html", page(n["titulo"], n.get("resumo", ""), f"/noticias/{n['slug']}.html", body, ticker=ticker, jsonld=ld, nav=ED_NAME[n["editorias"][0]] if n["editorias"] else "Notícias"))
+              "publisher": {"@type": "Organization", "name": CFG["nome"], "url": URL + "/"}, "mainEntityOfPage": URL + f"/noticias/{n['slug']}.html", "dateModified": n.get("atualizado", n["data"])}
+        if n.get("og"):
+            ld["image"] = [URL + (n["thumb"] or n["og"])]
+        write(f"noticias/{n['slug']}.html", page(n["titulo"], n.get("resumo", ""), f"/noticias/{n['slug']}.html", body, ticker=ticker, jsonld=ld, nav=ED_NAME[n["editorias"][0]] if n["editorias"] else "Notícias", og_image=n.get("og"), og_type="article"))
         urls.append((f"/noticias/{n['slug']}.html", n["data"][:10]))
 
     # Guias
@@ -373,9 +435,9 @@ def build():
         body = f"""<section class="band"><div class="wrap"><div class="cols2"><div class="main"><article class="art"><p class="crumb"><a href="/">Início</a> › <a href="/guias/">Guias</a> › <a href="/guias/{g['secao_k']}/">{SECAO_NAME[g['secao_k']]}</a></p>
 <p class="kick">{SECAO_NAME[g['secao_k']]}</p><h1>{esc(g['titulo'])}</h1><p class="lead">{esc(g.get('resumo', ''))}</p>
 <p class="meta">Atualizado em <time datetime="{g['data'][:10]}">{data_br(g['data'])}</time> · Redação {esc(CFG['nome'])}</p>
-<div class="prose">{md(g['body'])}</div></article></div>{side()}</div></div></section>"""
+{share_html(g['titulo'], f"/guias/{g['slug']}.html")}<div class="prose">{md(g['body'])}</div>{share_html(g['titulo'], f"/guias/{g['slug']}.html", fim=True)}</article></div>{side()}</div></div></section>"""
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["titulo"], "description": g.get("resumo", ""), "dateModified": g["data"], "author": {"@type": "Organization", "name": CFG["nome"]}}
-        write(f"guias/{g['slug']}.html", page(g["titulo"], g.get("resumo", ""), f"/guias/{g['slug']}.html", body, ticker=ticker, jsonld=ld, nav=SECAO_NAME[g["secao_k"]]))
+        write(f"guias/{g['slug']}.html", page(g["titulo"], g.get("resumo", ""), f"/guias/{g['slug']}.html", body, ticker=ticker, jsonld=ld, nav=SECAO_NAME[g["secao_k"]], og_image=g.get("og"), og_type="article"))
         urls.append((f"/guias/{g['slug']}.html", g["data"][:10]))
 
     # Simulador
