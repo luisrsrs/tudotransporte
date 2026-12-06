@@ -12,6 +12,8 @@ UA = "TudoTransporte/1.0 (+https://tudotransporte.com.br; contato@tudotransporte
 APIS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
 # Correções de nome (estação mapeada com nome de outro equipamento no OSM)
 NOME_FIX = {"Transfer CPTM-GRU": "Aeroporto-Guarulhos", "Rua Professor Luís Sanches": "João Paulo I", "Horto": "Horto Florestal", "Terminal José Cândido da Silveira": "José Cândido da Silveira"}
+# Estações em trilho paralelo / de outra linha que não devem entrar na lista desta linha (cidade, ref): [nomes]
+REMOVER = {("sp", "10"): {"Parada Pirelli", "Júlio Prestes"}, ("sp", "7"): {"Lapa - Senac (Linha 8)"}, ("sp", "8"): {"Lapa (Linha 7)"}}
 # Estações ainda em obras que aparecem perto de linhas em operação
 NAO_OPERA = {"bh": {"Nova Suíça", "Amazonas"}}
 
@@ -154,13 +156,13 @@ node["public_transport"="station"]({bb})->.ps;
         nomes = {e["nome"] for e in L["estacoes"]}
         for st in stations:
             tg = st["tags"]
-            if tg.get("disused") or tg.get("abandoned") or "historic" in tg.get("railway", "") or tg.get("construction"):
+            if tg.get("railway") != "station" or tg.get("disused") or tg.get("abandoned") or tg.get("construction"):
                 continue
             tipo = tg.get("station") or ("subway" if tg.get("subway") == "yes" else "train" if tg.get("train") == "yes" else "")
             if tipo and tipo not in TIPO.get(L["modo"], {L["modo"]}):
                 continue
             nm = NOME_FIX.get(re.sub(r"^Estação (de Metrô )?", "", tg["name"]).strip(), re.sub(r"^Estação (de Metrô )?", "", tg["name"]).strip())
-            if nm in nomes or nm in NAO_OPERA.get(slug, ()):
+            if nm in nomes or nm in NAO_OPERA.get(slug, ()) or nm in REMOVER.get((slug, L["ref"]), ()):
                 continue
             pt = (st["lat"], st["lon"])
             if any(dist(pt, (e["lat"], e["lon"])) < 250 for e in L["estacoes"]):
@@ -171,6 +173,10 @@ node["public_transport"="station"]({bb})->.ps;
                 L["estacoes"].insert(viz + 1, {"nome": nm, "lat": round(pt[0], 6), "lon": round(pt[1], 6)})
                 nomes.add(nm)
                 print(f"  + {nm} acrescentada à linha {L['ref'] or L['nome']} (sobre o traçado, a {d:.0f} m)")
+
+    for L in linhas.values():
+        fora = REMOVER.get((slug, L["ref"]), set())
+        L["estacoes"] = [e for e in L["estacoes"] if e["nome"] not in fora]
 
     feats = []
     for chave, L in sorted(linhas.items()):
