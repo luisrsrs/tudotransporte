@@ -13,7 +13,8 @@ APIS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.system
 # Correções de nome (estação mapeada com nome de outro equipamento no OSM)
 NOME_FIX = {"Transfer CPTM-GRU": "Aeroporto-Guarulhos", "Rua Professor Luís Sanches": "João Paulo I", "Horto": "Horto Florestal", "Terminal José Cândido da Silveira": "José Cândido da Silveira"}
 # Estações em trilho paralelo / de outra linha que não devem entrar na lista desta linha (cidade, ref): [nomes]
-REMOVER = {("sp", "10"): {"Parada Pirelli", "Júlio Prestes"}, ("sp", "7"): {"Lapa - Senac (Linha 8)"}, ("sp", "8"): {"Lapa (Linha 7)"}}
+REMOVER = {("sp", "10"): {"Parada Pirelli", "Júlio Prestes"}, ("sp", "7"): {"Lapa - Senac (Linha 8)", "Lapa - Senac"}, ("sp", "8"): {"Lapa (Linha 7)", "Lapa"},
+           ("rio", "Saracuruna"): {"Praça da Bandeira", "Mangueira / Jamelão"}, ("rio", "Belford Roxo"): {"Praça da Bandeira", "Mangueira / Jamelão", "Wal-Mart"}}
 # Estações ainda em obras que aparecem perto de linhas em operação
 NAO_OPERA = {"bh": {"Nova Suíça", "Amazonas"}}
 
