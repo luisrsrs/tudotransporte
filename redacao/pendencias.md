@@ -9,3 +9,4 @@ Só executar depois de aprovado pelo dono. Marcar [x] quando feito.
 - [ ] (média) Página "Expediente" com responsável, CNPJ/contato e política editorial (ajuda na confiança do Google).
 - [ ] (baixa) Miniaturas com foto nas listas da página inicial (já aparecem nos cards quando o post tem foto).
 - [x] Fotos com crédito, capa automática 1200x630 e botões de compartilhar (06/12/2026).
+- [ ] (média) Redação: o post "Black Friday 2026 na logística" (06/12) está sem foto; incluir `imagem: commons:` de armazém/caminhão na próxima rodada de manutenção.
