@@ -1,7 +1,7 @@
 ---
 titulo: "Greve do Transcol: Grande Vitória amanhece sem ônibus e TRT marca conciliação para 14h"
 data: 2026-12-07
-resumo: Rodoviários pararam a 0h01 desta segunda (7) e quase nenhum ônibus saiu das garagens, apesar da ordem judicial de 70% da frota no pico. Audiência de conciliação está marcada para a tarde.
+resumo: Rodoviários pararam a 0h01 desta segunda (7) e só 16,5% dos ônibus previstos para o pico saíram das garagens. TRT dobrou a multa ao sindicato; audiência de conciliação terminou sem acordo e a greve continua, segundo a imprensa capixaba.
 modal: Ônibus
 categoria: Greve
 cidade: Região Metropolitana de Vitória (ES)
@@ -37,3 +37,13 @@ O impasse é a nova jornada. As empresas, representadas pelo GVBus, propõem esc
 Veja como a greve foi anunciada: [Greve do Transcol está confirmada para segunda (7)](/noticias/2026-12-06-transcol-greve-confirmada-segunda-30-por-cento-frota.html).
 
 Outras fontes: [A Gazeta – secretário de Mobilidade](https://www.agazeta.com.br/es/cotidiano/isso-nao-pode-acontecer-diz-secretario-de-mobilidade-sobre-paralisacao-total-no-transcol-1226), [Diário do Transporte](https://diariodotransporte.com.br/2026/12/07/rodoviarios-do-transcol-iniciam-greve-no-espirito-santo-e-milhares-de-passageiros-sao-prejudicados-nesta-segunda-feira-07/), [Portal Tempo Novo](https://www.portaltemponovo.com.br/greve-do-transcol-comeca-na-segunda-justica-fixa-frota-minima-e-aquaviario-deve-operar/).
+
+## Atualização (18h)
+
+A audiência de conciliação no TRT-ES, iniciada por volta das 14h, chegou a ser **pausada** para que o presidente do Sindirodoviários acompanhasse um oficial de Justiça a uma garagem em Cariacica, para cumprir a liminar de frota mínima. Segundo a **Folha Vitória**, a audiência **terminou sem acordo e a greve continua**. Até as 18h não havia anúncio oficial de nova rodada de negociação nem previsão de normalização para terça-feira (8).
+
+Pela manhã, de acordo com o GVBus, apenas **191 dos 1.156 ônibus** previstos para o pico saíram das garagens, cerca de **16,5% da frota**. A pedido das empresas, a desembargadora responsável **dobrou a multa diária ao sindicato, de R$ 50 mil para R$ 100 mil**, mas negou a contratação de motoristas substitutos e a fiscalização diária das nove garagens por oficiais e policiais. O sindicato disse não ter sido notificado e nega intimidação de trabalhadores.
+
+**Para a volta para casa e para terça (8):** conte com poucos ônibus nos terminais e use o aquaviário ou outras alternativas quando possível. O aplicativo Ônibus GV pode não mostrar previsões enquanto a frota estiver parada. Informações confirmadas até 18h de segunda (7).
+
+Fontes da atualização: [A Gazeta – oficiais de Justiça vão às garagens](https://www.agazeta.com.br/es/cotidiano/greve-dos-rodoviarios-oficiais-de-justica-vao-as-garagens-para-liberar-onibus-1226), [Folha Vitória – audiência termina sem acordo](https://www.folhavitoria.com.br/cotidiano/audiencia-de-conciliacao-termina-sem-acordo-e-greve-do-transcol-continua/).
