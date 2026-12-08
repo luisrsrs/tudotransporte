@@ -1,7 +1,7 @@
 ---
 titulo: "Greve do Transcol chega ao 2º dia sem acordo; TRT bloqueia R$ 100 mil do sindicato"
 data: 2026-12-08
-resumo: Audiência de conciliação no TRT-17 terminou sem acordo na segunda (7). Nesta terça (8), terminais da Grande Vitória seguem quase vazios e o aquaviário opera normalmente.
+resumo: Greve segue sem acordo nesta terça (8) e terminais da Grande Vitória continuam quase vazios. À tarde, o TRT-17 antecipou nova audiência para sexta (11), às 17h.
 modal: Ônibus
 categoria: Greve
 cidade: Região Metropolitana da Grande Vitória (ES)
@@ -31,6 +31,10 @@ A presidência do TRT-17 determinou o **bloqueio de R$ 100 mil** do sindicato do
 - A Secretaria de Saúde mantém as consultas; quem não conseguir chegar pode remarcar.
 - Na Serra não há aula nesta terça por causa do feriado municipal.
 
+## Atualização (18h)
+
+Na tarde desta terça (8), o TRT-17 **antecipou para sexta-feira (11), às 17h,** a nova audiência sobre o dissídio, citando a urgência diante do descumprimento da liminar que exige 70% da frota no pico e 60% no restante do dia. O sindicato tem até o fim de quarta (9) para apresentar defesa, e o Ministério Público do Trabalho, até quinta (10) para dar parecer. Até o fim da tarde **não havia acordo nem previsão para o fim da greve**; o aquaviário mantém a programação regular, com últimas saídas da Praça do Papa às 20h. O impasse envolve a jornada: as empresas propõem 42 horas semanais em escala 5x2 e o sindicato pede 35 horas.
+
 Veja como foi o primeiro dia da paralisação em [Greve do Transcol: Grande Vitória amanhece sem ônibus](/noticias/2026-12-07-transcol-greve-primeiro-dia-onibus-parados-audiencia-trt.html).
 
-Outras fontes: [Diário do Transporte](https://diariodotransporte.com.br/2026/12/08/greve-do-transcol-na-grande-vitoria-es-chega-ao-segundo-dia-sem-acordo-e-mantem-onibus-fora-das-ruas/), [Diário do Transporte (audiência)](https://diariodotransporte.com.br/2026/12/07/greve-dos-rodoviarios-continua-na-grande-vitoria-nesta-terca-feira-8-audiencia-termina-sem-acordo-no-trt-es/).
+Outras fontes: [A Gazeta (nova audiência)](https://www.agazeta.com.br/es/cotidiano/greve-do-transcol-como-fica-a-volta-para-casa-nesta-terca-feira-8-1226), [Diário do Transporte](https://diariodotransporte.com.br/2026/12/08/greve-do-transcol-na-grande-vitoria-es-chega-ao-segundo-dia-sem-acordo-e-mantem-onibus-fora-das-ruas/), [Diário do Transporte (audiência)](https://diariodotransporte.com.br/2026/12/07/greve-dos-rodoviarios-continua-na-grande-vitoria-nesta-terca-feira-8-audiencia-termina-sem-acordo-no-trt-es/).
