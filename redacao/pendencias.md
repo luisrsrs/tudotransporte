@@ -19,3 +19,4 @@ Só executar depois de aprovado pelo dono. Marcar [x] quando feito.
 - [ ] (média) Fotos retroativas: 30 posts de 24/11 a 05/12 estão sem `imagem`; incluir foto de arquivo permitida (Agência Brasil/Commons) em lote de manutenção.
 - [ ] (média) Google ainda não mostra páginas do site em `site:tudotransporte.com.br` (07/12): dono enviar o sitemap e pedir indexação da página inicial no Search Console (reforça o item alto acima).
 - [ ] (baixa) Ajustar 3 títulos para busca (ver relatório de 07/12): avisos de fim de semana 05/12, "Ônibus em dezembro" e "Viagens de fim de ano".
+- [ ] (média) Redação: publicar até 20/12 aviso de restrição a carretas/cegonhas nas rodovias federais no Natal e Ano-Novo, conferindo horários no PDF da Portaria DIOP/PRF nº 12/2026 (o PDF não abriu na rodada de 09/12; imprensa cita 24, 25, 27 e 31/12 e 1º e 3/1).
