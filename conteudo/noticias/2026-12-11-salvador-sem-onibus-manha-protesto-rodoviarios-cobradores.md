@@ -10,7 +10,7 @@ fonte_url: https://www.correio24horas.com.br/salvador/salvador-amanhece-sem-onib
 imagem: commons:Piraja bus terminal, Salvador, BA.jpg
 imagem_legenda: Terminal de ônibus de Pirajá, em Salvador (foto de arquivo)
 ---
-**Salvador amanheceu sem ônibus nesta sexta-feira (11).** Desde as **3h**, o Sindicato dos Rodoviários fez assembleias em todas as garagens do sistema urbano, e os veículos não saíram no horário. O protesto atingiu as linhas convencionais e também o **BRT**: estações como as do Rio Vermelho ficaram à espera dos ônibus. O sindicato previa saídas a partir das 8h, mas disse que manteria a mobilização até ser chamado para negociar. Até a última informação confirmada, do fim da manhã, a imprensa local ainda relatava pontos lotados e não havia horário oficial de normalização.
+**Salvador amanheceu sem ônibus nesta sexta-feira (11).** Desde as **3h**, o Sindicato dos Rodoviários fez assembleias em todas as garagens do sistema urbano, e os veículos não saíram no horário. O protesto atingiu as linhas convencionais e também o **BRT**: estações como as do Rio Vermelho ficaram à espera dos ônibus. O sindicato previa saídas a partir das 8h, mas disse que manteria a mobilização até ser chamado para negociar. Até a última informação confirmada, por volta das 7h, as saídas das garagens seguiam atrasadas e não havia horário oficial de normalização.
 
 ## Por que os rodoviários protestam
 

@@ -10,7 +10,7 @@ fonte_url: https://www.otempo.com.br/cidades/2026/12/11/greve-de-onibus-atinge-e
 imagem: commons:Move Articulado BHTRANS.jpg
 imagem_legenda: Ônibus articulado do Move em Belo Horizonte (foto de arquivo)
 ---
-Motoristas de ônibus de **Belo Horizonte e da região metropolitana** cruzaram os braços sem aviso na **manhã desta sexta-feira (11)** e deixaram passageiros sem embarque em várias estações de integração. A **Estação São Gabriel**, na Região Nordeste de BH, foi fechada, e o trânsito travou na Avenida Cristiano Machado; muitos passageiros tiveram de descer antes, perto do Anel Rodoviário. Segundo o sindicato dos motoristas (STTRBH), o protesto atingiu também as estações **Barreiro, Diamante e Venda Nova**, em BH, **Morro Alto** (Vespasiano), **Justinópolis** (Ribeirão das Neves) e a estação de **Sarzedo**, com relatos de ônibus parados na **Estação Eldorado**, em Contagem. Até as últimas informações confirmadas, da manhã de sexta, não havia horário oficial de normalização nem comunicado da prefeitura.
+Motoristas de ônibus de **Belo Horizonte e da região metropolitana** cruzaram os braços sem aviso na **manhã desta sexta-feira (11)** e deixaram passageiros sem embarque em várias estações de integração. A **Estação São Gabriel**, na Região Nordeste de BH, foi fechada, e o trânsito travou na Avenida Cristiano Machado; muitos passageiros tiveram de descer antes, perto do Anel Rodoviário. Segundo o sindicato dos motoristas (STTRBH), o protesto atingiu também as estações **Barreiro, Diamante e Venda Nova**, em BH, **Morro Alto** (Vespasiano), **Justinópolis** (Ribeirão das Neves) e a estação de **Sarzedo**, com relatos de ônibus parados na **Estação Eldorado**, em Contagem. Até as últimas informações confirmadas, por volta das 7h, não havia horário oficial de normalização nem comunicado da prefeitura.
 
 ## Greve geral marcada para segunda
 
@@ -18,7 +18,7 @@ O sindicato diz que a paralisação foi um recado às empresas e confirma **grev
 
 ## O que muda para o passageiro
 
-- Nesta sexta, quem depende das estações citadas pode encontrar atrasos e ônibus lotados mesmo após a retomada.
+- Nesta sexta, quem depende das estações citadas pode encontrar atrasos e ônibus lotados.
 - Para segunda (14), planeje alternativas: o [metrô de BH](/guias/mapa-metro-belo-horizonte-2026.html) tem outra categoria de trabalhadores e não está incluído na greve anunciada pelos rodoviários.
 - Acompanhe os avisos da prefeitura e do sindicato no fim de semana: um acordo pode cancelar a greve.
 
